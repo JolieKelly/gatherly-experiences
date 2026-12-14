@@ -1,33 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow, SectionIntro, Swatches } from "@/components/ui/brand";
+import { Eyebrow, SectionIntro } from "@/components/ui/brand";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Todo } from "@/components/ui/Todo";
-import { ShowScene, type SceneId } from "@/components/showdown/ShowViews";
-import { getCategory } from "@/content/categories";
+import { MissionGlobe } from "@/components/about/MissionGlobe";
+import { StandForIllustration } from "@/components/about/StandForIllustration";
+import { aboutMission, aboutPageDescription, standForValues, whatGatherlyStandsFor } from "@/content/about";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
-import { mission, values } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "About us",
-  description:
-    "Gatherly makes virtual get-togethers something people look forward to. We run hosted game shows for remote and hybrid teams on our own game app.",
+  description: aboutPageDescription,
   path: "/about",
 });
-
-/** A remote team celebrating on a video call: the hero photo. */
-const heroPhoto = getCategory("competition-challenges")?.image ?? hs.image;
-
-/** Two moments of Holiday Showdown as it's designed now (drawn, not screenshots: the build isn't finished). */
-const builtScenes: { scene: SceneId; caption: string }[] = [
-  { scene: "answer", caption: "Round 1: pick on your phone, then back your team" },
-  { scene: "finale", caption: "Round 6: the picture pulls back 3, 2, 1" },
-];
 
 export default function AboutPage() {
   return (
@@ -40,28 +27,6 @@ export default function AboutPage() {
           </>
         }
         lede="We believe connection shouldn't depend on being in the same room. Gatherly brings remote and hybrid teams together with hosted virtual game shows that turn screen time into quality time."
-        actions={
-          <>
-            <ButtonLink href="/contact" variant="light" size="lg">
-              Plan your event
-            </ButtonLink>
-            <ButtonLink href={`/${hs.slug}`} variant="outline-light" size="lg">
-              See {hs.name}
-            </ButtonLink>
-          </>
-        }
-        aside={
-          <div className="relative mx-auto aspect-[5/4] w-full max-w-[560px] overflow-hidden rounded-[28px] bg-blush shadow-[0_44px_90px_-44px_rgba(120,20,30,.6)] ring-1 ring-white/40 lg:rounded-[36px]">
-            <Image
-              src={heroPhoto.src}
-              alt={heroPhoto.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 560px, 92vw"
-              className="object-cover"
-            />
-          </div>
-        }
       />
 
       {/* Story */}
@@ -70,13 +35,13 @@ export default function AboutPage() {
           <Reveal>
             <SectionIntro
               eyebrow="Our story"
+              className="[&_.eyebrow]:text-sm [&_.eyebrow]:md:text-base"
               title={
                 <>
                   Connection is what <em>brings us together.</em>
                 </>
               }
             />
-            <Swatches className="mt-10" />
           </Reveal>
           <Reveal delay={120}>
             <div className="max-w-2xl space-y-6 text-lg leading-relaxed text-muted lg:pt-12">
@@ -101,102 +66,58 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Mission + values */}
-      <Section tone="white">
-        <Reveal>
-          <figure className="relative overflow-hidden rounded-[36px] bg-sand px-7 py-12 sm:px-12 sm:py-16 lg:px-20 lg:py-20">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-28 size-[340px] rounded-full border border-peach/60 sm:size-[420px]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-10 size-[200px] rounded-full border border-peach/40 sm:size-[260px]"
-            />
-            <figcaption className="relative">
-              <Eyebrow>Our mission</Eyebrow>
-            </figcaption>
-            <blockquote className="relative mt-6 max-w-4xl font-display text-[clamp(30px,3.8vw,54px)] font-bold leading-[1.08] tracking-[-0.045em] text-ink">
-              {mission}
-            </blockquote>
-          </figure>
-        </Reveal>
-
-        <div className="mt-20 md:mt-24">
+      <Section tone="white" id="about-mission" labelledBy="about-mission-title">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:gap-16">
           <Reveal>
-            <SectionIntro
-              eyebrow="What we care about"
-              title={
-                <>
-                  What every gathering <em>should feel like.</em>
-                </>
-              }
-              className="mb-12"
-            />
+            <Eyebrow className="text-sm md:text-base">Our mission</Eyebrow>
+            <h2
+              id="about-mission-title"
+              className="display mt-5 text-[clamp(38px,4.7vw,64px)] text-ink [&_em]:font-semibold [&_em]:italic [&_em]:text-red"
+            >
+              {aboutMission.headline}
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{aboutMission.body}</p>
           </Reveal>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {values.map((value, i) => (
-              <li key={value.number}>
-                <Reveal delay={i * 90} className="h-full">
-                  <div className="h-full rounded-[28px] bg-ivory p-8 ring-1 ring-line/70 transition-transform duration-300 hover:-translate-y-1 lg:p-9">
-                    <span className="font-display text-sm font-extrabold text-red">{value.number}</span>
-                    <h3 className="mt-6 font-display text-[26px] font-bold leading-tight tracking-[-0.035em] text-ink md:mt-12 lg:mt-16">
-                      {value.title}
-                    </h3>
-                    <p className="mt-3 text-[17px] leading-relaxed text-muted">{value.body}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <Reveal delay={120}>
+            <MissionGlobe />
+          </Reveal>
         </div>
       </Section>
 
-      {/* What we've built */}
-      <Section tone="glow">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-          <Reveal>
-            <SectionIntro
-              eyebrow="What we've built"
-              title={
-                <>
-                  We built our own <em>game-show app.</em>
-                </>
-              }
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="text-lg leading-relaxed text-muted">
-              {hs.name} runs on our own game app, which we designed and built ourselves. Every round gets its own stage,
-              and your host controls every reveal.{" "}
-              <Todo note="D1 (new show): design.md §2 and §3 #1 (scan the code, one phone per player, team answer by backing). Depends on F1 (which app runs December).">
-                Everyone joins from their phone with the code on screen, and each team&apos;s answer is the one most of
-                its players back.
-              </Todo>{" "}
-              It feels like a real game show, not another video call.
-            </p>
-            <ButtonLink href={`/${hs.slug}`} variant="coral" size="lg" className="mt-8">
-              See how {hs.name} works
-            </ButtonLink>
-          </Reveal>
+      <Section
+        tone="ivory"
+        id="what-gatherly-stands-for"
+        labelledBy="what-gatherly-stands-for-title"
+        className="pb-12 md:pb-16"
+      >
+        <Reveal>
+          <SectionIntro title={<span id="what-gatherly-stands-for-title">{whatGatherlyStandsFor.heading}</span>} />
+        </Reveal>
+
+        <div className="mt-6 max-w-3xl">
+          <p className="font-display text-[22px] font-semibold leading-snug tracking-[-0.02em] text-ink">
+            {whatGatherlyStandsFor.belief}
+          </p>
+          <p className="mt-3 text-lg leading-relaxed text-muted">{whatGatherlyStandsFor.introduction}</p>
         </div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:mt-16 lg:gap-12">
-          {builtScenes.map((item, i) => (
-            <Reveal key={item.scene} delay={i * 120}>
-              <figure>
-                <ShowScene scene={item.scene} />
-                <figcaption className="mt-4 px-1 text-sm font-medium text-muted">
-                  {i === 0 ? (
-                    <Todo note="D1 (new show): design.md §5.2. Depends on F1.">{item.caption}</Todo>
-                  ) : (
-                    <Todo note={hs.rounds[5].pending ?? "D1 (new show)."}>{item.caption}</Todo>
-                  )}
-                </figcaption>
-              </figure>
-            </Reveal>
+        <ul className="mt-10 grid gap-3">
+          {standForValues.map((value, index) => (
+            <li key={value.title}>
+              <Reveal delay={index * 50} className="h-full">
+                <div className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-[24px] bg-white p-3 ring-1 ring-line/70 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-5 sm:p-4">
+                  <StandForIllustration kind={value.illustration} />
+                  <div>
+                    <h3 className="font-display text-[18px] font-bold leading-tight tracking-[-0.035em] text-ink sm:text-[20px]">
+                      {value.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">{value.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <CtaBand

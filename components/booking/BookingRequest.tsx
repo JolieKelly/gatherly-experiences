@@ -419,6 +419,7 @@ export function BookingRequest({
               invalid={Boolean(errors.date)}
               labelledBy={id("when")}
               describedBy={errors.date ? id("date-error") : undefined}
+              showSeasonNote={source !== "/contact"}
             />
             {errors.date && <ErrorText id={id("date-error")}>{errors.date}</ErrorText>}
           </div>
@@ -590,7 +591,7 @@ export function BookingRequest({
               />
             </Field>
           </div>
-          <Field id={id("email")} label="Work email" error={errors.email}>
+          <Field id={id("email")} label="Email" error={errors.email}>
             <TextInput
               {...control("email")}
               value={values.email}
@@ -605,56 +606,58 @@ export function BookingRequest({
             />
           </Field>
 
-          <details
-            className="group/extras rounded-[20px] bg-cream px-4 py-1 ring-1 ring-line/70 open:pb-4"
-            open={Boolean(values.platform || values.notes || errors.platform || errors.notes) || undefined}
-          >
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-              <span>
-                Add your video call or a note <span className="font-normal text-muted">(optional)</span>
-              </span>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0 text-red transition-transform group-open/extras:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="m4 6 4 4 4-4" />
-              </svg>
-            </summary>
-            <div className="mt-3 space-y-5">
-            <fieldset aria-describedby={errors.platform ? id("platform-error") : undefined}>
-              <legend className="mb-2 flex w-full items-baseline justify-between gap-3 text-[15px] font-semibold text-ink">
-                Which video call do you use?
-                <span className="text-[14px] font-normal text-muted">Optional</span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {platformOptions.map((p) => (
-                  <label key={p.value} className="relative cursor-pointer">
-                    <input
-                      type="radio"
-                      name="platform"
-                      value={p.value}
-                      checked={values.platform === p.value}
-                      onChange={() => set("platform", p.value)}
-                      className="peer absolute inset-0 size-full cursor-pointer opacity-0"
-                    />
-                    <span className="inline-flex h-11 items-center rounded-full bg-cream px-4 text-[15px] font-semibold text-ink ring-1 ring-line transition-colors peer-hover:ring-ink/40 peer-checked:bg-ink peer-checked:text-white peer-checked:ring-ink peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-red">
-                      {p.label}
-                    </span>
-                  </label>
-                ))}
-              </div>
-              {errors.platform && <ErrorText id={id("platform-error")}>{errors.platform}</ErrorText>}
-            </fieldset>
+          {source !== "/contact" && (
+            <details
+              className="group/extras rounded-[20px] bg-cream px-4 py-1 ring-1 ring-line/70 open:pb-4"
+              open={Boolean(values.platform || values.notes || errors.platform || errors.notes) || undefined}
+            >
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <span>
+                  Add your video call or a note <span className="font-normal text-muted">(optional)</span>
+                </span>
+                <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0 text-red transition-transform group-open/extras:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </summary>
+              <div className="mt-3 space-y-5">
+                <fieldset aria-describedby={errors.platform ? id("platform-error") : undefined}>
+                  <legend className="mb-2 flex w-full items-baseline justify-between gap-3 text-[15px] font-semibold text-ink">
+                    Which video call do you use?
+                    <span className="text-[14px] font-normal text-muted">Optional</span>
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {platformOptions.map((p) => (
+                      <label key={p.value} className="relative cursor-pointer">
+                        <input
+                          type="radio"
+                          name="platform"
+                          value={p.value}
+                          checked={values.platform === p.value}
+                          onChange={() => set("platform", p.value)}
+                          className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                        />
+                        <span className="inline-flex h-11 items-center rounded-full bg-cream px-4 text-[15px] font-semibold text-ink ring-1 ring-line transition-colors peer-hover:ring-ink/40 peer-checked:bg-ink peer-checked:text-white peer-checked:ring-ink peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-red">
+                          {p.label}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  {errors.platform && <ErrorText id={id("platform-error")}>{errors.platform}</ErrorText>}
+                </fieldset>
 
-            <Field id={id("notes")} label="Anything else we should know?" optional error={errors.notes}>
-              <TextArea
-                {...control("notes")}
-                value={values.notes}
-                onChange={onInput("notes")}
-                rows={3}
-                maxLength={LIMITS.message}
-                placeholder="People in a meeting room, a hard stop, a topic to avoid, a 45- or 90-minute show… anything that helps."
-              />
-            </Field>
-            </div>
-          </details>
+                <Field id={id("notes")} label="Anything else we should know?" optional error={errors.notes}>
+                  <TextArea
+                    {...control("notes")}
+                    value={values.notes}
+                    onChange={onInput("notes")}
+                    rows={3}
+                    maxLength={LIMITS.message}
+                    placeholder="People in a meeting room, a hard stop, a topic to avoid, a 45- or 90-minute show… anything that helps."
+                  />
+                </Field>
+              </div>
+            </details>
+          )}
         </fieldset>
 
         {/* Honeypot: hidden from people and screen readers. Bots fill it in; the API then quietly drops the request. */}

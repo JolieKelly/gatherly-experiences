@@ -19,6 +19,7 @@ export type NavItem = { label: string; href: string; highlight?: boolean };
 export const mainNav: NavItem[] = [
   { label: "Experiences", href: "/experiences" },
   { label: "About", href: "/about" },
+  { label: "Solutions", href: "/solutions" },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -27,19 +28,14 @@ export const primaryCta = { label: "Plan your event", href: "/contact" } as cons
 export const footerNav: { heading: string; links: NavItem[] }[] = [
   {
     heading: "Experiences",
-    links: [
-      { label: "Holiday Showdown", href: "/holiday-showdown" },
-      { label: "Play a sample round", href: "/holiday-showdown#sample-round" },
-      { label: "All experiences", href: "/experiences" },
-      { label: "Self-hosted (coming soon)", href: "/self-hosted" },
-    ],
+    links: [{ label: "All experiences", href: "/experiences" }],
   },
   {
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Solutions", href: "/solutions" },
       { label: "FAQ", href: "/faq" },
-      { label: "Contact", href: "/contact" },
     ],
   },
 ];

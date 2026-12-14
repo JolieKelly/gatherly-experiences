@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
-import { Chip, SectionIntro, Swatches } from "@/components/ui/brand";
+import { Chip, SectionIntro } from "@/components/ui/brand";
 import { CategoryCard } from "@/components/ui/cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { categories } from "@/content/categories";
+import { experienceCategories } from "@/content/categories";
 
 // Bookable categories first, then the rest in catalogue order.
 const ordered = [
-  ...categories.filter((cat) => cat.status === "available"),
-  ...categories.filter((cat) => cat.status !== "available"),
+  ...experienceCategories.filter((cat) => cat.status === "available"),
+  ...experienceCategories.filter((cat) => cat.status !== "available"),
 ];
 
 type Way = {
@@ -79,12 +79,11 @@ function WayPanel({ way }: { way: Way }) {
 function PlanningTile() {
   return (
     <Link
-      href="/contact"
+      href="/contact?type=enquiry"
       className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[28px] bg-sand p-7 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(241,61,85,.45)]"
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border border-coral/30" />
       <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 size-44 rounded-full border border-coral/25" />
-      <Swatches className="absolute left-7 top-7" />
       <h3 className="relative font-display text-2xl font-bold leading-tight tracking-tight text-ink">
         Planning something else?
       </h3>

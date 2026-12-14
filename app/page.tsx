@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomeExperiences } from "@/components/home/HomeExperiences";
-import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomeWhy } from "@/components/home/HomeWhy";
 import { IntroStory } from "@/components/home/IntroStory";
 import { BOOK_SHOWDOWN_HREF } from "@/components/ui/cards";
@@ -23,7 +22,6 @@ export default function HomePage() {
       <IntroStory />
       <HomeExperiences />
       <HomeWhy />
-      <HomeFaq />
       <CtaBand
         title={
           <>

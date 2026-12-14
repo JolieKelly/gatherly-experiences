@@ -22,6 +22,7 @@ const pages: Entry[] = [
     changeFrequency: (o.status === "bookable" ? "weekly" : "monthly") as Entry["changeFrequency"],
   })),
   { path: "/experiences", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/solutions", priority: 0.7, changeFrequency: "monthly" },
   ...categories.map((cat) => ({
     path: `/experiences/${cat.slug}`,
     priority: cat.status === "available" ? 0.7 : 0.5,

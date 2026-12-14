@@ -120,8 +120,10 @@ export const categories: Category[] = [
     description: "Mental wellness, mindfulness, relaxation and activities that encourage positive connections.",
     pitch: "Calmer, feel-good sessions that build connection and look after your people.",
     status: "in-development",
-    // No suitable photo yet (v1 used a mismatched image). Rendered as a gradient tile.
-    image: null,
+    image: {
+      src: "/images/photos/competition-challenges.jpg",
+      alt: "Coworkers celebrating together over a video call",
+    },
     products: [],
     concepts: [
       { name: c("Gratitude Bingo"), description: "Complete prompts focused on appreciation and positivity." },
@@ -161,8 +163,8 @@ export const categories: Category[] = [
     pitch: "Leaderboards, rapid-fire rounds and a champion crowned at the end.",
     status: "in-development",
     image: {
-      src: "/images/photos/competition-challenges.jpg",
-      alt: "A grid of video-call participants celebrating a win",
+      src: "/images/photos/competition and challenges.jpeg",
+      alt: "A man on a video call plays a board game with a woman and child",
     },
     products: [],
     concepts: [
@@ -174,5 +176,7 @@ export const categories: Category[] = [
     ],
   },
 ];
+
+export const experienceCategories = categories.filter((category) => category.slug !== "creative-experiences");
 
 export const getCategory = (slug: string) => categories.find((cat) => cat.slug === slug);

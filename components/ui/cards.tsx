@@ -13,14 +13,15 @@ export const BOOK_SHOWDOWN_HREF = `/contact?experience=${hs.slug}`;
 /** The playable sample round on the Holiday Showdown page. */
 export const SAMPLE_ROUND_HREF = `/${hs.slug}#sample-round`;
 
-/** A category as a white card: visual, number + status, title, pitch, link. */
+/** A category as a white card; only available categories are links. */
 export function CategoryCard({ category, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" }: { category: Category; sizes?: string }) {
-  return (
-    <Link
-      href={`/experiences/${category.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(241,61,85,.45)]"
-    >
-      <CategoryVisual category={category} sizes={sizes} className="aspect-[4/3]" zoomOnHover />
+  const available = category.status === "available";
+  const className = `flex h-full flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-line/70 ${
+    available ? "group transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(241,61,85,.45)]" : ""
+  }`;
+  const content = (
+    <>
+      <CategoryVisual category={category} sizes={sizes} className="aspect-[4/3]" zoomOnHover={available} />
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center justify-between gap-3">
           <span className="font-display text-sm font-extrabold text-red">{category.number}</span>
@@ -28,12 +29,22 @@ export function CategoryCard({ category, sizes = "(min-width: 1024px) 30vw, (min
         </div>
         <h3 className="mt-5 font-display text-2xl font-bold leading-tight tracking-tight text-ink">{category.title}</h3>
         <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted">{category.pitch}</p>
-        <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-red">
-          {category.status === "available" ? "See what's bookable" : "See the ideas"}
-          <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
+        {available && (
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-red">
+            See what&apos;s bookable
+            <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        )}
       </div>
+    </>
+  );
+
+  return available ? (
+    <Link href={`/experiences/${category.slug}`} className={className}>
+      {content}
     </Link>
+  ) : (
+    <article className={className}>{content}</article>
   );
 }
 

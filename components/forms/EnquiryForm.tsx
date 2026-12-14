@@ -326,7 +326,7 @@ export function EnquiryForm({
                   />
                 </Field>
               </div>
-              <Field id={id("email")} label="Work email" error={errors.email}>
+              <Field id={id("email")} label="Email" error={errors.email}>
                 <TextInput
                   {...control("email")}
                   type="email"

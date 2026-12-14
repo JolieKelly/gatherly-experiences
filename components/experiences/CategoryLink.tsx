@@ -4,14 +4,14 @@ import { CategoryVisual } from "@/components/ui/CategoryVisual";
 import { statusLabel } from "@/components/ui/StatusChip";
 import type { Category } from "@/content/categories";
 
-/** Compact category link (thumbnail, number, title, status) for "other categories" lists. */
+/** Compact category tile; only available categories link to a detail page. */
 export function CategoryLink({ category }: { category: Category }) {
   const live = category.status === "available";
-  return (
-    <Link
-      href={`/experiences/${category.slug}`}
-      className="group flex h-full items-center gap-4 rounded-[24px] bg-white p-3 pr-5 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-30px_rgba(241,61,85,.4)]"
-    >
+  const className = `flex h-full items-center gap-4 rounded-[24px] bg-white p-3 pr-5 ring-1 ring-line/70 ${
+    live ? "group transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-30px_rgba(241,61,85,.4)]" : ""
+  }`;
+  const content = (
+    <>
       <CategoryVisual category={category} sizes="80px" className="aspect-square w-[76px] shrink-0 rounded-[18px]" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 text-[15px]">
@@ -25,7 +25,15 @@ export function CategoryLink({ category }: { category: Category }) {
           {category.title}
         </span>
       </span>
-      <Arrow className="size-4 shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-red" />
+      {live && <Arrow className="size-4 shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-red" />}
+    </>
+  );
+
+  return live ? (
+    <Link href={`/experiences/${category.slug}`} className={className}>
+      {content}
     </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }

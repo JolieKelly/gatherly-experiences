@@ -1,14 +1,18 @@
 import { holidayShowdown } from "./holiday-showdown";
 import { confirmed, toConfirm, type Fact } from "./fact";
 
+export type FaqPageTopic = "getting-to-know" | "experiences" | "bookings" | "planning";
+
 export type FaqItem = {
   id: string;
   question: string;
   /** Answer paragraphs. Unconfirmed ones render highlighted in review mode. */
   answer: Fact[];
+  /** Optional bullet list appended to the answer. */
+  answerList?: Fact[];
   /** Show on the homepage / product page teaser. */
   featured?: boolean;
-  topic: "general" | "holiday-showdown" | "booking";
+  topic: "general" | "holiday-showdown" | "booking" | FaqPageTopic;
 };
 
 const f = holidayShowdown.facts;
@@ -186,6 +190,228 @@ export const faq: FaqItem[] = [
       toConfirm(
         "A Gatherly host leads the whole session, from welcome to winners.",
         "Who are the hosts? Add a line about them (experience, personality) if possible.",
+      ),
+    ],
+  },
+];
+
+export const faqPage: FaqItem[] = [
+  {
+    id: "page-what-is-gatherly",
+    topic: "getting-to-know",
+    question: "What is Gatherly?",
+    answer: [
+      confirmed(
+        "Gatherly is a virtual experience platform designed to bring people together through interactive games, activities, and shared experiences. Whether you're connecting with coworkers, celebrating with friends, or spending time with family, we make virtual gatherings more engaging, interactive, and fun.",
+      ),
+    ],
+  },
+  {
+    id: "page-who-is-gatherly-for",
+    topic: "getting-to-know",
+    question: "Who is Gatherly for?",
+    answer: [
+      confirmed(
+        "Gatherly is for anyone looking to bring people together! Our experiences are designed for companies, teams, remote and hybrid workplaces, friend groups, and families looking for a fun and memorable way to connect.",
+      ),
+    ],
+  },
+  {
+    id: "page-experience-types",
+    topic: "getting-to-know",
+    question: "What types of experiences does Gatherly offer?",
+    answer: [
+      confirmed(
+        "We offer a variety of virtual games, activities, and experiences designed for different occasions and group needs. From team-building challenges and social game nights to holiday celebrations and special occasions, there's something for every kind of gathering.",
+      ),
+    ],
+  },
+  {
+    id: "page-company-required",
+    topic: "getting-to-know",
+    question: "Do I need to be part of a company to use Gatherly?",
+    answer: [
+      confirmed(
+        "Not at all! While many of our experiences are designed with workplace teams in mind, Gatherly is also for friends, families, and groups looking to connect and have fun together.",
+      ),
+    ],
+  },
+  {
+    id: "page-hosted-vs-self-hosted",
+    topic: "experiences",
+    question: "What's the difference between hosted and self-hosted experiences?",
+    answer: [
+      confirmed(
+        "Virtual Hosted Experiences: Sit back and enjoy! One of our hosts leads your experience, guides participants through the activities, and keeps the energy going so everyone can focus on having fun.",
+      ),
+      confirmed(
+        "Virtual Self-Hosted Experiences: Prefer to take the lead? Self-hosted experiences are designed to give you everything you need to run the fun yourself, whenever it works for your group!",
+      ),
+    ],
+  },
+  {
+    id: "page-how-hosted-works",
+    topic: "experiences",
+    question: "How do virtual hosted experiences work?",
+    answer: [
+      confirmed(
+        "Once you've selected your experience and arranged your booking, your group joins virtually at the scheduled time. Your host guides everyone through the activities, explains the games, and keeps things running smoothly from start to finish.",
+      ),
+    ],
+  },
+  {
+    id: "page-downloads",
+    topic: "experiences",
+    question: "Do we need to download anything?",
+    answer: [
+      confirmed(
+        "No, our experiences are designed to make joining easy. Any specific platform, access links, or technical requirements will be communicated before your scheduled experience.",
+      ),
+    ],
+  },
+  {
+    id: "page-different-locations",
+    topic: "experiences",
+    question: "Can participants join from different locations?",
+    answer: [
+      confirmed(
+        "Absolutely! That's the beauty of Gatherly. Participants can join from different offices, cities, or locations, making it easy to bring everyone together no matter where they are.",
+      ),
+    ],
+  },
+  {
+    id: "page-interactive",
+    topic: "experiences",
+    question: "Are Gatherly experiences interactive?",
+    answer: [
+      confirmed(
+        "Absolutely! We believe virtual gatherings should be more than just another video call. Our experiences are designed to get people involved through interactive games, challenges, friendly competition, and opportunities to connect.",
+      ),
+    ],
+  },
+  {
+    id: "page-customized",
+    topic: "experiences",
+    question: "Can experiences be customized for our group?",
+    answer: [
+      confirmed(
+        "We want your gathering to feel special! Depending on the experience, there may be opportunities to personalize certain details to suit your group, occasion, or organization. Let us know what you have in mind when reaching out.",
+      ),
+    ],
+  },
+  {
+    id: "page-how-to-book",
+    topic: "bookings",
+    question: "How do I book an experience?",
+    answer: [
+      confirmed(
+        "Getting started is easy! Explore our available experiences, find one that suits your group, and reach out to us! Let us know what you're planning, and we'll help you with the next steps.",
+      ),
+    ],
+  },
+  {
+    id: "page-how-far-in-advance",
+    topic: "bookings",
+    question: "How far in advance should I book?",
+    answer: [
+      confirmed(
+        "We recommend reaching out as early as possible, especially for larger groups, holiday celebrations, and special occasions. This gives us more time to coordinate the details and help make your gathering a success.",
+      ),
+    ],
+  },
+  {
+    id: "page-group-size",
+    topic: "bookings",
+    question: "Is there a minimum or maximum group size?",
+    answer: [
+      confirmed(
+        "Group sizes may vary depending on the experience. Whether you're planning something for a small team or a larger group, reach out and we'll help you find an option that works.",
+      ),
+    ],
+  },
+  {
+    id: "page-multiple-experiences",
+    topic: "bookings",
+    question: "Can I book multiple experiences for one event?",
+    answer: [
+      confirmed(
+        "Looking to make a full day or celebration out of it? We'd love to hear what you're planning. Reach out to discuss combining experiences or creating a gathering with multiple activities.",
+      ),
+    ],
+  },
+  {
+    id: "page-after-inquiry",
+    topic: "bookings",
+    question: "What happens after I submit a booking inquiry?",
+    answer: [
+      confirmed(
+        "Once we receive your inquiry, we'll connect with you to discuss your preferred experience, group size, date, and any other details. We'll then walk you through the next steps to get your gathering planned.",
+      ),
+    ],
+  },
+  {
+    id: "page-cancellation",
+    topic: "bookings",
+    question: "What is your cancellation or rescheduling policy?",
+    answer: [
+      confirmed(
+        "We understand that plans can change. Cancellation and rescheduling arrangements will be communicated as part of your booking details. If you need to make a change, please contact us as soon as possible.",
+      ),
+    ],
+  },
+  {
+    id: "page-occasions",
+    topic: "planning",
+    question: "What occasions can I use Gatherly for?",
+    answer: [confirmed("Almost any occasion worth bringing people together for! Some popular ideas include:")],
+    answerList: [
+      confirmed("Team-building activities"),
+      confirmed("Virtual holiday parties"),
+      confirmed("Employee appreciation events"),
+      confirmed("New employee onboarding"),
+      confirmed("Company celebrations and milestones"),
+      confirmed("Social and game nights"),
+      confirmed("Birthdays and special occasions"),
+      confirmed("Virtual get-togethers with friends and family"),
+    ],
+  },
+  {
+    id: "page-corporate-events",
+    topic: "planning",
+    question: "Can Gatherly accommodate corporate events?",
+    answer: [
+      confirmed(
+        "Absolutely! Gatherly is designed with workplace connection and employee engagement in mind. Whether you're planning a team-building session, a department social, or a company-wide celebration, we'd love to help bring your team together.",
+      ),
+    ],
+  },
+  {
+    id: "page-large-company",
+    topic: "planning",
+    question: "Can we organize an experience for a large company or multiple departments?",
+    answer: [
+      confirmed(
+        "Yes! Tell us about your group, how many people you'd like to include, and what you're looking to achieve. We'll help explore the best options for your gathering.",
+      ),
+    ],
+  },
+  {
+    id: "page-equipment",
+    topic: "planning",
+    question: "Do participants need any special equipment?",
+    answer: [
+      confirmed(
+        "Participants will generally need a device with internet access to join their virtual experience. Any additional requirements will depend on the specific activity and will be shared ahead of time.",
+      ),
+    ],
+  },
+  {
+    id: "page-virtual-game-experience",
+    topic: "planning",
+    question: "What if someone has never participated in a virtual game before?",
+    answer: [
+      confirmed(
+        "No experience necessary! Our hosted experiences are designed to be easy to follow, with instructions and guidance provided along the way. Everyone can jump in, participate, and enjoy themselves.",
       ),
     ],
   },

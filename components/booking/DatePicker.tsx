@@ -96,6 +96,7 @@ export function DatePicker({
   invalid,
   labelledBy,
   describedBy,
+  showSeasonNote = true,
 }: {
   id: string;
   /** "" until the browser's clock is known (the server can't know "today"). */
@@ -107,6 +108,7 @@ export function DatePicker({
   invalid?: boolean;
   labelledBy: string;
   describedBy?: string;
+  showSeasonNote?: boolean;
 }) {
   const [focusDate, setFocusDate] = useState("");
   const [refused, setRefused] = useState<string>("");
@@ -206,7 +208,7 @@ export function DatePicker({
 
   return (
     <div>
-      {showsPeak && (
+      {showSeasonNote && showsPeak && (
         <p className="mb-4 flex items-start gap-2.5 rounded-2xl bg-sand px-4 py-3 text-[15px] leading-snug text-ink ring-1 ring-blush">
           <svg viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" />

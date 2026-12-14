@@ -11,8 +11,11 @@ import { site } from "@/content/site";
  * search result. As Kareem confirms facts in /content, more questions qualify
  * automatically. Returns null when nothing qualifies.
  */
-export function faqJsonLd(items: { question: string; answer: Fact[] }[]) {
-  const confirmedItems = items.filter((item) => item.answer.length > 0 && item.answer.every((fact) => fact.confirmed));
+export function faqJsonLd(items: { question: string; answer: Fact[]; answerList?: Fact[] }[]) {
+  const confirmedItems = items.filter((item) => {
+    const facts = [...item.answer, ...(item.answerList ?? [])];
+    return facts.length > 0 && facts.every((fact) => fact.confirmed);
+  });
   if (!confirmedItems.length) return null;
   return {
     "@context": "https://schema.org",
@@ -20,7 +23,10 @@ export function faqJsonLd(items: { question: string; answer: Fact[] }[]) {
     mainEntity: confirmedItems.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer.map((fact) => fact.text).join(" ") },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: [...item.answer, ...(item.answerList ?? [])].map((fact) => fact.text).join(" "),
+      },
     })),
   };
 }

@@ -10,7 +10,7 @@ export function FaqAccordion({
   defaultOpen,
 }: {
   /** Any question with an id and Fact answers (content/faq.ts, or an occasion page's own FAQs). */
-  items: Pick<FaqItem, "id" | "question" | "answer">[];
+  items: Pick<FaqItem, "id" | "question" | "answer" | "answerList">[];
   defaultOpen?: string;
 }) {
   return (
@@ -33,6 +33,15 @@ export function FaqAccordion({
                 <Fact fact={fact} />
               </p>
             ))}
+            {item.answerList && (
+              <ul className="list-disc space-y-1 pl-6">
+                {item.answerList.map((fact, i) => (
+                  <li key={i}>
+                    <Fact fact={fact} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </details>
       ))}

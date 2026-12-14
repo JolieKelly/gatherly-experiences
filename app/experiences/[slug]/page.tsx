@@ -18,7 +18,7 @@ import { ConceptCard } from "@/components/experiences/ConceptCard";
 import { OccasionGuideLinks } from "@/components/occasions/OccasionCards";
 import { BadgeCount, BadgeDot, HeroFrame } from "@/components/experiences/HeroFrame";
 import { SHOWDOWN_HREF, interestHref } from "@/components/experiences/links";
-import { categories, getCategory, type Category } from "@/content/categories";
+import { categories, experienceCategories, getCategory, type Category } from "@/content/categories";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 
 export function generateStaticParams() {
@@ -58,7 +58,7 @@ async function CategoryContent({ params }: Pick<PageProps<"/experiences/[slug]">
   if (!category) notFound();
 
   const hasShowdown = category.products.includes(hs.slug);
-  const others = categories.filter((c) => c.slug !== category.slug);
+  const others = experienceCategories.filter((c) => c.slug !== category.slug);
 
   return (
     <>
