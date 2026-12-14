@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Gatherly brand tokens (from the live site's style.css, v1)
+   Use these through Tailwind classes, e.g. bg-ivory text-ink text-red
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #272421;
+  --color-ink-soft: #3a3632;
+  --color-ivory: #f7f0e7;
+  --color-cream: #fff8f0;
+  --color-sand: #ffede4;
+  --color-blush: #f6d9cd;
+  --color-peach: #f5b5a0;
+  --color-coral: #f47d60;
+  --color-red: #f04f47;
+  --color-rose: #f13d55;
+  --color-flame: #ff7347;
+  --color-muted: #756b65;
+  --color-line: #ddd1c7;
+  /* Dark stage colour used by the Gatherly game app */
+  --color-stage: #0d0b14;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 28px;
+  --radius-panel: 36px;
+
+  --tracking-display: -0.055em;
+  --tracking-eyebrow: 0.2em;
+}
+
+/* Page width + side padding used by every section */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: max(20px, 5vw);
+}
+
+/* The signature coral -> red hero gradient */
+@utility bg-hero {
+  background: linear-gradient(118deg, #ff7347 0%, #fa5c4c 50%, #f13d55 100%);
+}
+
+/* Small uppercase label above headings */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Big, tight Manrope headline */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-peach);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   V3 additions
+   ------------------------------------------------------------------ */
+
+/* Scroll reveal (components/ui/Reveal.tsx): only elements that start below the fold are hidden. */
+[data-reveal] {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+/* Soft warm glow for light sections (V3 replaces dark "stage" sections with this). */
+@utility bg-glow {
+  background:
+    radial-gradient(60% 55% at 85% 0%, rgba(245, 181, 160, 0.45), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(246, 217, 205, 0.6), transparent 70%),
+    var(--color-cream);
+}
+
+/* Homepage intro: the travelling line in the "Scroll" cue */
+@keyframes intro-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Holiday Showdown sample round (components/showdown/sample-round/).
+   Flash-safe per spec 02 §5.4: nothing changes brightness faster than
+   about once a second. The reduced-motion rule below stills all of it.
+   ------------------------------------------------------------------ */
+@keyframes sr-drift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.68;
+  }
+}
+.sr-bulbs-drift {
+  animation: sr-drift 2.4s ease-in-out infinite alternate;
+}
+@keyframes sr-snow {
+  from {
+    background-position: 0 0, 27px 41px;
+  }
+  to {
+    background-position: 0 570px, 27px 1071px;
+  }
+}
+.sr-snow {
+  animation: sr-snow 70s linear infinite;
+}
+@keyframes sr-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+}
+.sr-timer-pulse {
+  animation: sr-pulse 1s ease-out infinite;
+}
+@keyframes sr-flip {
+  from {
+    transform: perspective(300px) rotateX(80deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sr-flip {
+  animation: sr-flip 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes sr-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sr-rise {
+  animation: sr-rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes sr-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sr-fade {
+  animation: sr-fade 0.45s ease-out both;
+}
+@keyframes sr-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sr-pop {
+  animation: sr-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes sr-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.sr-shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: sr-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Review mode: visit any page with ?review to highlight every piece of
+   content that still needs Kareem's confirmation (<Todo> / <Fact>).
+   ?review=off turns it off again.
+   ------------------------------------------------------------------ */
+html[data-review] [data-todo] {
+  background: #fff1a8;
+  color: #272421;
+  outline: 2px dashed #d99a00;
+  outline-offset: 2px;
+  border-radius: 4px;
+  cursor: help;
+}

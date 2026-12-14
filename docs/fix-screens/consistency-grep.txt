@@ -1,0 +1,40 @@
+### Payment (D2)
+== GONE? old payment wording
+content/holiday-showdown.ts:165:      "D2 (supervisor, 2026-11-21): one payment rule everywhere, plus applicable taxes. Replaces 'invoice on confirmation, due 5 business days before; billed on the headcount 3 days before
+== CANONICAL headcount 5 business days: site 4, kit 7
+== CANONICAL invoice due 3 business days: site 4, kit 8
+== CANONICAL extras afterwards at $25: site 4, kit 8
+== CANONICAL nobody pays before: site 2, kit 5
+
+### December window (D3)
+== GONE? old window
+== CANONICAL Fri Dec 18: site 6, kit 11
+== CANONICAL book by Dec 11: site 5, kit 9
+== CANONICAL Dec 21 - Jan 4 by request: site 5, kit 5
+
+### Names on screen (D4)
+== GONE? old names wording
+== CANONICAL champions' first names: site 2, kit 7
+
+### Recap (D4)
+== GONE? recap 'the next day'
+== CANONICAL next business day: site 4, kit 10
+
+### Tax (D4)
+== kit messages quoting $25 without 'plus applicable taxes' (expect only the private competitor table):
+kit/02-objections-and-pricing.md:172:| **Holiday Showdown** | **$300 CAD** | **$750 CAD** | $25 CAD per person, no stated minimum |
+kit/sell-sheet.html:6:<meta name="description" content="A live-hosted holiday game show for remote and hybrid teams. $25 CAD per person.">
+== CANONICAL plus applicable taxes: site 4, kit 35
+
+### Question count
+== GONE? 49 questions (except the 90-minute note)
+content/holiday-showdown.ts:42:  /** The old app's demo said "Question N of 49". The new design fits about 30 into 60 minutes (49 in the 90-minute show). */
+kit/04-linkedin-posts.md:7:- **Add one picture** of the game, as December teams will actually see it: a phone screen or the shared stage. Pick it once F1 is settled. If December runs on the new build, the sample-round sc
+kit/README.md:81:| **F3** | Length and content | 60 minutes (the show wraps at about 55); six rounds; about 30 questions; 45 or 90 minutes on request | Change it everywhere. Don't use the old "49 questions" with "60 minu
+== CANONICAL about 30 questions: site 5, kit 4
+
+### Devices / old app
+== GONE? old-app joining
+kit/README.md:79:| **F1** | **Which app runs the December shows** | The new design (D1): everyone plays on their own phone, the team's answer is the one most of them back, teams are made for you, no points for speed, a c
+== GONE? old app screenshots on public pages
+components/showdown/DemoVideo.tsx:10:export function DemoVideo({

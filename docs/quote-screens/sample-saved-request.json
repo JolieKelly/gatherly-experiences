@@ -1,0 +1,72 @@
+{
+  "id": "b8706a3c-5b3e-42be-86b3-b3fddc4ee078",
+  "receivedAt": "2026-11-22T03:01:55.779Z",
+  "type": "booking",
+  "product": "holiday-showdown",
+  "date": "2026-12-10",
+  "startTime": "10:00",
+  "timeZone": "America/Vancouver",
+  "headcount": 40,
+  "flexible": false,
+  "name": "Priya Shah (E3 test)",
+  "email": "priya.e3test@example.com",
+  "company": "E3 Mobile Co",
+  "platform": "zoom",
+  "notes": "Mobile E3 test from Vancouver.",
+  "clientRequestId": "2df6fe15-fb54-42a3-863f-f78b4711f1de",
+  "source": "/contact",
+  "via": null,
+  "reference": "GX-B8706A",
+  "show": {
+    "lengthMinutes": 60,
+    "startsAt": "2026-12-10T17:00:00.000Z",
+    "endsAt": "2026-12-10T18:00:00.000Z",
+    "dateLabel": "Thursday, December 10, 2026",
+    "timeLabel": "10:00–11:00 am BC time · 12:00–1:00 pm ET",
+    "timeZoneName": "British Columbia (Vancouver, Victoria, Kelowna)",
+    "utcOffset": "UTC−7",
+    "clockRulesGapMinutes": 60
+  },
+  "quote": {
+    "kind": "standard",
+    "players": 40,
+    "perPerson": 25,
+    "currency": "CAD",
+    "subtotal": 1000,
+    "total": 1000,
+    "minimumCharge": null,
+    "minimumApplied": false,
+    "taxNote": "Plus applicable taxes",
+    "teams": {
+      "count": 8,
+      "min": 5,
+      "max": 5
+    },
+    "shows": 1
+  },
+  "checks": {
+    "noticeBusinessDays": 13,
+    "shortNotice": false,
+    "byRequest": null,
+    "holiday": null,
+    "peakSeason": true,
+    "earlierRequest": "GX-1833C6",
+    "flags": [
+      "Time zone rules: their browser and this computer disagree by 60 minutes for British Columbia (Vancouver, Victoria, Kelowna) on that date. The times here use their browser's (UTC−7), which is what they saw. BC, Alberta and Manitoba changed their clocks in November 2026, so check the time in ET before you reply.",
+      "December peak: check your diary, then hold the slot in your calendar when you send the quote.",
+      "Same email and date as GX-1833C6: probably an update. Reply to the latest one."
+    ]
+  },
+  "deadlines": {
+    "replyBy": "2026-11-23",
+    "holdUntil": "2026-11-26",
+    "invoiceDue": "2026-12-03",
+    "headcountDue": "2026-12-07",
+    "techCheckFrom": "2026-12-03",
+    "techCheckTo": "2026-12-08"
+  },
+  "replyDraft": {
+    "subject": "Holiday Showdown for E3 Mobile Co: your quote and date",
+    "body": "Hi Priya,\n\nThanks for your request. Here's what a Holiday Showdown for E3 Mobile Co looks like.\n\n- When: Thursday, December 10, 10:00–11:00 am BC time · 12:00–1:00 pm ET. I'm holding this time for you until Thursday, November 26, 2026.\n- What: a 60-minute live game show. Six rounds of holiday trivia, picture puzzles, music and a countdown finale, played in teams on your phones while I host on your video call.\n- Players: about 40, in teams of about 5. The game makes the teams.\n- Price: $25 CAD per person, so about $1,000 CAD for 40 players, plus applicable taxes [check the tax line: kit F7].\n- Works with: your own Zoom call. Nothing to install.\n\nTo book, reply with:\n1. Your headcount, if it's changed\n2. Who gets the invoice (name, email, and a PO number if you use them)\n\nI'll send a confirmation with your game link, a 5-minute event sheet and times for a quick tech check.\n\n[Your first name]\nGatherly Experiences · gatherlyexperiences.com"
+  }
+}
