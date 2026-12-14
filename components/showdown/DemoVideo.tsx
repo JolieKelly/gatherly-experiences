@@ -37,7 +37,7 @@ export function DemoVideo({
           <i className="block size-2.5 rounded-full bg-blush" />
           <i className="block size-2.5 rounded-full bg-coral" />
           <i className="block size-2.5 rounded-full bg-red" />
-          <span className="ml-auto font-display text-[12px] font-extrabold tracking-tight text-red/80">gatherly.</span>
+          <span className="ml-auto font-display text-[12px] font-extrabold tracking-tight text-red/80">Gatherly.</span>
         </div>
         <div className="relative overflow-hidden rounded-[20px] bg-sand">
           <video

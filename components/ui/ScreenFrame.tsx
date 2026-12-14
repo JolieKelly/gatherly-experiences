@@ -40,7 +40,7 @@ export function ScreenFrame({
           <i className="block size-2.5 rounded-full bg-blush" />
           <i className="block size-2.5 rounded-full bg-coral" />
           <i className="block size-2.5 rounded-full bg-red" />
-          <span className="ml-auto font-display text-[11px] font-extrabold tracking-tight text-red/80">gatherly.</span>
+          <span className="ml-auto font-display text-[11px] font-extrabold tracking-tight text-red/80">Gatherly.</span>
         </div>
         <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-ivory">
           <Image

@@ -4,7 +4,7 @@ import { pageShareImage, shareImageSize } from "@/lib/share-image";
 /** This page's own share image: its eyebrow and headline on the coral gradient. */
 const occasion = getOccasion("virtual-holiday-party");
 
-export const alt = `gatherly. ${occasion.seo.shareTitle}`;
+export const alt = `Gatherly. ${occasion.seo.shareTitle}`;
 export const size = shareImageSize;
 export const contentType = "image/png";
 

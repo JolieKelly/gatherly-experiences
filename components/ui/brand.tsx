@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** Lowercase "gatherly." wordmark (Manrope 800), as on v1. */
+/** Gatherly wordmark (Manrope 800). */
 export function Wordmark({
   tone = "red",
   className = "text-[26px]",
@@ -14,7 +14,7 @@ export function Wordmark({
   const color = tone === "white" ? "text-white" : tone === "ink" ? "text-ink" : "text-red";
   const mark = (
     <span className={`font-display font-extrabold tracking-[-0.04em] leading-none ${color} ${className}`}>
-      gatherly.
+      Gatherly.
     </span>
   );
   if (!href) return mark;

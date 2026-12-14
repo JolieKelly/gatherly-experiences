@@ -20,7 +20,7 @@ export async function loadManrope(weight: number, text: string): Promise<ArrayBu
   return (await fetch(url)).arrayBuffer();
 }
 
-const WORDMARK = "gatherly.";
+const WORDMARK = "Gatherly.";
 
 /**
  * A page's own share image (Slack, Teams, LinkedIn, iMessage…): the coral

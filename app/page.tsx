@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { HomeExperiences } from "@/components/home/HomeExperiences";
 import { HomeFaq } from "@/components/home/HomeFaq";
-import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
-import { HomeShowdown } from "@/components/home/HomeShowdown";
 import { HomeWhy } from "@/components/home/HomeWhy";
 import { IntroStory } from "@/components/home/IntroStory";
 import { BOOK_SHOWDOWN_HREF } from "@/components/ui/cards";
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
   // homepage names the brand itself.
   // 53 characters: inside a search result's title width.
   title: `${site.name} | Hosted virtual game shows for remote teams`,
-  description: `Bring your remote or hybrid team together with a live, hosted virtual game show. Book ${holidayShowdown.name} for your December team party: ${holidayShowdown.price.display}.`,
+  description: site.description,
   alternates: { canonical: "/" },
 };
 
@@ -23,8 +21,6 @@ export default function HomePage() {
   return (
     <>
       <IntroStory />
-      <HomeShowdown />
-      <HomeHowItWorks />
       <HomeExperiences />
       <HomeWhy />
       <HomeFaq />

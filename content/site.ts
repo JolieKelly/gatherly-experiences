@@ -17,10 +17,7 @@ export const site = {
 export type NavItem = { label: string; href: string; highlight?: boolean };
 
 export const mainNav: NavItem[] = [
-  { label: "Holiday Showdown", href: "/holiday-showdown", highlight: true },
-  { label: "Play a round", href: "/holiday-showdown#sample-round" },
   { label: "Experiences", href: "/experiences" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];

@@ -4,13 +4,13 @@ import { loadManrope } from "@/lib/share-image";
 
 /**
  * Default share image for every page (Slack, Teams, LinkedIn, iMessage…):
- * the coral gradient, the "gatherly." wordmark and one line on what we do.
+ * the coral gradient, the "Gatherly." wordmark and one line on what we do.
  */
-export const alt = "gatherly. Hosted virtual game shows for remote teams";
+export const alt = "Gatherly. Hosted virtual game shows for remote teams";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const WORDMARK = "gatherly.";
+const WORDMARK = "Gatherly.";
 const LINE = "Hosted virtual game shows for remote teams";
 const FOOTER = site.url.replace(/^https?:\/\//, "");
 
