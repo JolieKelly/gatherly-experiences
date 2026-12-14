@@ -17,7 +17,7 @@ Add `?review` to the end of any page's address (e.g. `http://localhost:4200/holi
 
 ## Before it goes live
 1. **Check the highlighted text** (with `?review`). Several dates refer to the 2026 holiday season, so update them.
-2. **The booking/enquiry form** saves requests into files in `data/` on the server. That's fine on a computer, but most hosts wipe those files. Before launch, connect it to email or a form service (Formspree, Resend or similar). The code is in `app/api/enquiries/route.ts` and `lib/enquiries-store.ts`, and a developer can swap it in about an hour.
+2. **The booking/enquiry form** saves requests into files in `data/` during local development. In production, it forwards enquiries, waitlist sign-ups and full booking records to Formspree (`xzegrjrg`). Confirm the notification email in Formspree and send a test after deployment. A retry after a network failure can create a second Formspree submission with the same booking reference.
 3. **Host it.** Vercel is the simplest choice and has a free tier: make an account, choose **Add New → Project**, then pick this code from GitHub or upload it. Netlify works too.
 4. **Point the domain.** Where gatherlyexperiences.com is registered, change its DNS records to the ones Vercel shows you. The old site, on GitHub Pages, then stops showing.
 

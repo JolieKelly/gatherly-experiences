@@ -226,7 +226,7 @@ const cleanSource = (value: unknown) => {
 
 export type SubmissionData = EnquiryData | WaitlistData | BookingRecordData;
 
-export type ValidationResult = { ok: true; data: SubmissionData } | { ok: false; errors: FieldErrors };
+export type ValidationResult = { ok: true; data: EnquiryData | WaitlistData } | { ok: false; errors: FieldErrors };
 
 export type ApiResponse =
   | {
@@ -269,7 +269,7 @@ export function validateSubmission(input: unknown, options: { earliestDate?: str
     return { ok: false, errors: { form: "We couldn't read that submission. Please try again." } };
   }
   const raw = input as Record<string, unknown>;
-  const type: SubmissionType = raw.type === "waitlist" ? "waitlist" : "enquiry";
+  const type: "enquiry" | "waitlist" = raw.type === "waitlist" ? "waitlist" : "enquiry";
   const errors: FieldErrors = {};
 
   const name = str(raw.name);
