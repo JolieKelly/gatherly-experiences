@@ -12,11 +12,10 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Rings } from "@/components/ui/Rings";
 import { Section } from "@/components/ui/Section";
-import { Fact } from "@/components/ui/Todo";
 import { CategoryLink } from "@/components/experiences/CategoryLink";
 import { ConceptCard } from "@/components/experiences/ConceptCard";
 import { OccasionGuideLinks } from "@/components/occasions/OccasionCards";
-import { BadgeCount, BadgeDot, HeroFrame } from "@/components/experiences/HeroFrame";
+import { BadgeCount, HeroFrame } from "@/components/experiences/HeroFrame";
 import { SHOWDOWN_HREF, interestHref } from "@/components/experiences/links";
 import { categories, experienceCategories, getCategory, type Category } from "@/content/categories";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
@@ -145,6 +144,17 @@ async function CategoryContent({ params }: Pick<PageProps<"/experiences/[slug]">
 /* ------------------------------------------------------------------ */
 
 function Hero({ category, hasShowdown }: { category: Category; hasShowdown: boolean }) {
+  const bannerCategory =
+    category.slug === "holiday-celebrations"
+      ? {
+          ...category,
+          image: {
+            src: "/images/photos/holiday-celebrations.jpeg",
+            alt: "Coworkers in Santa hats celebrating around a table during a virtual holiday showdown",
+          },
+        }
+      : category;
+
   return (
     <PageHero
       eyebrow={
@@ -187,31 +197,31 @@ function Hero({ category, hasShowdown }: { category: Category; hasShowdown: bool
         )
       }
       aside={
-        <HeroFrame
-          className="lg:ml-4"
-          badge={
-            hasShowdown ? (
-              <>
-                <BadgeDot />
-                <span>
-                  {hs.name}: <Fact fact={hs.bookingWindow} />
-                </span>
-              </>
-            ) : (
-              <>
-                <BadgeCount>{category.concepts.length}</BadgeCount>
-                <span>ideas in development</span>
-              </>
-            )
-          }
-        >
+        category.slug === "holiday-celebrations" ? (
           <CategoryVisual
-            category={category}
+            category={bannerCategory}
             sizes="(min-width: 1024px) 560px, 92vw"
             className="aspect-[4/3] rounded-[24px]"
             eager
           />
-        </HeroFrame>
+        ) : (
+          <HeroFrame
+            className="lg:ml-4"
+            badge={
+              <>
+                <BadgeCount>{category.concepts.length}</BadgeCount>
+                <span>ideas in development</span>
+              </>
+            }
+          >
+            <CategoryVisual
+              category={category}
+              sizes="(min-width: 1024px) 560px, 92vw"
+              className="aspect-[4/3] rounded-[24px]"
+              eager
+            />
+          </HeroFrame>
+        )
       }
     />
   );

@@ -17,7 +17,7 @@ type Way = {
   title: string;
   chip: { label: string; tone: "live" | "neutral" };
   body: string;
-  action: { label: string; href: string };
+  action?: { label: string; href: string };
   image: { src: string; alt: string };
 };
 
@@ -36,7 +36,6 @@ const ways: Way[] = [
     title: "Self-hosted",
     chip: { label: "Coming soon", tone: "neutral" },
     body: "Gatherly games your team runs on its own.",
-    action: { label: "Join the waitlist", href: "/contact?type=waitlist" },
     image: {
       src: "/images/photos/self-hosted.jpg",
       alt: "Coworkers high-fiving around a laptop in a bright office",
@@ -46,18 +45,17 @@ const ways: Way[] = [
 
 /** Hosted vs self-hosted, as a compact panel. Page-specific: the kit has no equivalent. */
 function WayPanel({ way }: { way: Way }) {
-  return (
-    <Link
-      href={way.action.href}
-      className="group flex h-full items-center gap-5 rounded-[28px] bg-white p-3.5 pr-6 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(241,61,85,.45)] sm:gap-6"
-    >
+  const content = (
+    <>
       <div className="relative w-24 shrink-0 self-stretch overflow-hidden rounded-[20px] sm:w-36">
         <Image
           src={way.image.src}
           alt={way.image.alt}
           fill
           sizes="144px"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          className={
+            way.action ? "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" : "object-cover"
+          }
         />
       </div>
       <div className="min-w-0 py-1.5">
@@ -66,12 +64,26 @@ function WayPanel({ way }: { way: Way }) {
           <Chip tone={way.chip.tone}>{way.chip.label}</Chip>
         </div>
         <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{way.body}</p>
-        <span className="mt-2.5 inline-flex items-center gap-2 text-[15px] font-bold text-red">
-          {way.action.label}
-          <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
+        {way.action && (
+          <span className="mt-2.5 inline-flex h-6 items-center gap-2 text-[15px] font-bold text-red">
+            {way.action.label}
+            <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        )}
       </div>
+    </>
+  );
+  const className = "flex h-full items-center gap-5 rounded-[28px] bg-white p-3.5 pr-6 ring-1 ring-line/70 sm:gap-6";
+
+  return way.action ? (
+    <Link
+      href={way.action.href}
+      className={`group ${className} transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(241,61,85,.45)]`}
+    >
+      {content}
     </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }
 
@@ -120,7 +132,7 @@ export function HomeExperiences() {
             <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
-        <ul className="grid gap-3 sm:gap-4">
+        <ul className="grid auto-rows-fr gap-3 sm:gap-4">
           {ways.map((way, i) => (
             <li key={way.title}>
               <Reveal delay={80 + i * 90} className="h-full">
