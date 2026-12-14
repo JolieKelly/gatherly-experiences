@@ -28,16 +28,16 @@ An independent review of E1–E4 and the sales kit found the site describing the
 - **Each fact once per page.** The facts strip carries length, size and call (with their details); the quote card carries the booking rules. /holiday-showdown is now hero → strip + sample round → what your team sees (five moments, six rounds) → questions → what's included + quote. The two holiday occasion pages are hero → strip + ideas → **quote** → on the day → questions. Their closing CtaBand is gone (the quote is the close).
 - **Phone heights (390px):** /holiday-showdown 16,858 → 8,056; /virtual-holiday-party 17,095 → 7,684; /virtual-end-of-year-party 16,927 → 8,012. Laptop (1440) and the other pages are in `docs/fix-screens/README.md`.
 - **Quote card:** exact team split for every headcount; "needs at least 4 players" once; optional video call and notes folded away; a one-line time zone ("Time zone: Ontario and Quebec (ET) · Change") when the browser's zone is known; a curated list by place (Canada, US, 17 world zones) plus a searchable "Other time zone…".
-- **Sample round:** on a phone, "Start the show" is in view when "Play a round" lands (rules now follow the button there).
+- **Demo video:** "Watch a demo" links open `/holiday-showdown-demo`, which plays the supplied video.
 - **Enquiries record their page** (`source`), and the onboarding page registers "Onboarding socials" (`interest:onboarding`, `occasionInterests` in `lib/enquiries.ts`).
 - **Footer** is two columns on phones; the CtaBand is a little tighter on phones.
 - Screenshots: `docs/fix-screens/`. Rollback: `versions/v16-2026-11-21/`.
 
-## Playable sample round (added 2026-11-21, overnight E1)
+## Legacy playable sample round (retained for reference)
 
-**http://localhost:4200/holiday-showdown#sample-round**
+The old in-browser sample is no longer linked from the buyer flow. "Watch a demo" now opens `/holiday-showdown-demo`, backed by `public/videos/holiday-showdown-demo.mp4`.
 
-A solo, in-browser slice of Holiday Showdown, styled like the real show: the marquee frame of bulbs and a different room for each round (spec 02). Visitors play 4 real questions, about 2 minutes:
+A solo, in-browser slice of Holiday Showdown, styled like the real show: the marquee frame of bulbs and a different room for each round (spec 02). The legacy implementation below remains in the source for reference.
 
 | # | Round | Item | Format | Why this item |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@ Replaces "email us and wait" for Holiday Showdown with one card that works out t
 5. **Confirmation.** A reference (e.g. `GX-3F9A2C`), a summary, and **what happens next with real dates**: quote by…, invoice due…, tech-check window…, final headcount by…, showtime. Plus "Copy a summary for your manager" and "Pencil it into your calendar" (a tentative `.ics` built in the browser).
 
 **Where buyers reach it**
-- On /holiday-showdown, every Book button scrolls to `#book` and moves keyboard focus to the card: the hero, "For the organizer", the closing band and **the sample round's final "Book Holiday Showdown"**. A request sent after playing the round is saved with `via: "sample-round"`.
+- On `/holiday-showdown`, every Book button scrolls to `#book` and moves keyboard focus to the card. The "Watch a demo" links on the product and occasion pages open `/holiday-showdown-demo`.
 - The old slider calculator in the Pricing section is replaced by the card. `components/showdown/PriceCalculator.tsx` is no longer used.
 - **/contact** has a switch at the top: "Holiday Showdown, instant quote" or "Something else". Links elsewhere (`/contact?experience=holiday-showdown`) open the quote, and `?teamSize=` still pre-fills the headcount.
   - The general enquiry form is unchanged behind "Something else" (`?type=enquiry`, `?interest=<category>`).
@@ -257,7 +257,8 @@ Add `?review` to any URL (e.g. http://localhost:4200/holiday-showdown?review). E
 | URL | Page |
 |---|---|
 | `/` | Home: **full-screen scroll intro** (globe story with the clearer "people" build, white glow and white chat bubbles, on the coral hero gradient throughout, about 1.5 screens long: the globe opens on North America, then "Your team is everywhere." → "Let's gather." → the brand hero "Creating moments that matter." with one button, "Plan your team's event", which goes to /experiences. As the hero arrives the scene is pushed right, and a light veil of it (particles, grid, faint people) stays behind the words. The hero holds briefly before scrolling on; see `docs/intro-concepts.md`), Holiday Showdown feature, how it works, game-app showcase, hosted vs self-hosted, categories, values, FAQ teaser |
-| `/holiday-showdown` | The flagship product. In order:<br>• hero (the new show: stage and phone)<br>• facts strip (length, size, call: said once)<br>• **playable sample round** (`#sample-round`)<br>• **what your team sees** (`#how-it-works`: five moments of the show, then the six rounds)<br>• questions<br>• **pricing and booking** (`#pricing`): what's included, and the **instant quote and booking request** (`#book`), which closes the page |
+| `/holiday-showdown` | The flagship product: hero, facts strip, what your team sees, questions, and pricing and booking (`#book`). |
+| `/holiday-showdown-demo` | A self-hosted video demo of Holiday Showdown with a booking CTA. |
 | `/experiences` | All experiences: hosted vs self-hosted, Holiday Showdown, **plan by occasion** (the five occasion pages), the 7 categories |
 | `/experiences/[slug]` | One page per category (7), with game ideas and "register interest" |
 | `/self-hosted` | Coming soon + waitlist |
@@ -361,9 +362,9 @@ Edit the values in `content/`, then switch `toConfirm(…)` to `confirmed(…)`.
 | `lib/booking.ts`, `lib/booking-record.ts` | Dates, time zones, the quote and validation (shared by form and API); the saved record, Kareem's flags and his reply draft (server) |
 | `data/booking-requests/` | One readable note per booking request, with a reply ready to edit (local; gitignored) |
 | `docs/quote-screens/` | Screenshots of the quote flow, phone and laptop, and a sample saved request (2026-11-21) |
-| `components/showdown/sample-round/` | The playable sample round (state machine, stage, in-house art) |
-| `content/sample-round.ts`, `lib/answer-match.ts` | Sample-round questions, and typed-answer matching that forgives spelling |
-| `docs/sample-round-screens/` | Screenshots of the sample round, phone and laptop (2026-11-21) |
+| `components/showdown/sample-round/` | Legacy playable sample implementation, retained for reference |
+| `content/sample-round.ts`, `lib/answer-match.ts` | Legacy sample-round questions and answer matching |
+| `public/videos/holiday-showdown-demo.mp4` | Browser-compatible demo video |
 | `content/` | **All the words and facts**: products, prices, categories, FAQ, screenshots. Edit here, not in pages. Unconfirmed facts use `toConfirm(…)`, and you mark one confirmed by changing it to `confirmed(…)`. |
 | `app/` | Pages (one folder per route) and the enquiry API (`app/api/enquiries`) |
 | `components/ui/`, `components/site/` | Shared design system: buttons, wordmark, headings, header, footer |

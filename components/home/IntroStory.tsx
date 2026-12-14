@@ -33,7 +33,7 @@ const START_LONGITUDE = -90;
 const HERO_ZOOM = 1.2;
 /** How much of the scene still shows behind the hero's words (0 = plain coral, 1 = full): a light veil,
     so the particles stay visible without competing with the text (Kareem: "a little transparent"). */
-const HERO_MIN = 0.35;
+const HERO_MIN = 0.2;
 /** Wide screens: from HERO_MIN behind the words the scene fades up to full between HERO_FADE_FROM and
     HERO_FADE_TO (% of the stage width), eased so there's no visible edge. */
 const HERO_FADE_FROM = 22;

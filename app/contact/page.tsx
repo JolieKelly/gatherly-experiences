@@ -5,7 +5,6 @@ import { CheckList } from "@/components/company/CheckList";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FormSkeleton } from "@/components/forms/FormSkeleton";
 import { PageHero } from "@/components/ui/PageHero";
-import { Fact } from "@/components/ui/Todo";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -17,47 +16,14 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const bookingLede = (
-  <>
-    <p>
-      Pick a date and your headcount for an instant {hs.name} quote, then send one short request. It takes about a
-      minute, and there&apos;s nothing to pay today.
-    </p>
-    <CheckList
-      tone="coral"
-      className="mt-10 hidden lg:block"
-      items={[
-        <>
-          <strong className="font-semibold">{hs.name}</strong> is {hs.price.display}, with a live host.{" "}
-          <Fact fact={hs.bookingWindow} />.
-        </>,
-        <>
-          <Fact fact={hs.facts.duration} /> on your own <Fact fact={hs.facts.platforms} /> call.
-        </>,
-        <>
-          <Fact fact={hs.facts.booking} />
-        </>,
-        <>Planning something else? Choose &ldquo;Something else&rdquo; at the top of the form.</>,
-      ]}
-    />
-  </>
+  <p>
+    Pick a date and your headcount for an instant {hs.name} quote, then send one short request. It takes about a
+    minute, and there&apos;s nothing to pay today.
+  </p>
 );
 
 const enquiryLede = (
-  <>
-    <p>Tell us a little about your team and what you have in mind. It takes about a minute, and we&apos;ll take it from there.</p>
-    <CheckList
-      tone="coral"
-      className="mt-10 hidden lg:block"
-      items={[
-        <>
-          <strong className="font-semibold">{hs.name}</strong> is {hs.price.display}.{" "}
-          <Fact fact={hs.bookingWindow} />.
-        </>,
-        <>{hs.label}, on a game-show app we built ourselves.</>,
-        <>Not sure what you need yet? Pick &ldquo;Not sure yet&rdquo; and tell us what you&apos;re planning.</>,
-      ]}
-    />
-  </>
+  <p>Tell us a little about your team and what you have in mind. It takes about a minute, and we&apos;ll take it from there.</p>
 );
 
 const waitlistLede = (
@@ -81,15 +47,36 @@ export default function ContactPage() {
   return (
     <>
       {/* The form is taller than the copy: pin the copy to the top on desktop instead of centring it. */}
-      <div className="lg:[&_div:has(>h1)]:self-start lg:[&_div:has(>h1)]:pt-8">
+      <div className="group lg:[&_div:has(>h1)]:self-start lg:[&_div:has(>h1)]:pt-8">
         <PageHero
-          eyebrow={<ByContactType booking={<Fact fact={hs.bookingWindow} />} enquiry="Plan your event" waitlist="Self-hosted waitlist" />}
-          title={
+          eyebrow={
             <>
-              Let&apos;s plan something <em>your team will love.</em>
+              <span className="group-has-[[data-contact-success]]:hidden">
+                <ByContactType booking="Plan your event" enquiry="Get in touch" waitlist="Self-hosted waitlist" />
+              </span>
+              <span className="hidden group-has-[[data-contact-success]]:block">Request received</span>
             </>
           }
-          lede={<ByContactType booking={bookingLede} enquiry={enquiryLede} waitlist={waitlistLede} />}
+          title={
+            <>
+              <span className="group-has-[[data-contact-success]]:hidden">
+                Let&apos;s plan something <em>your team will love.</em>
+              </span>
+              <span className="hidden group-has-[[data-contact-success]]:block">
+                Thank you for sending in your request.
+              </span>
+            </>
+          }
+          lede={
+            <>
+              <div className="group-has-[[data-contact-success]]:hidden">
+                <ByContactType booking={bookingLede} enquiry={enquiryLede} waitlist={waitlistLede} />
+              </div>
+              <p className="hidden group-has-[[data-contact-success]]:block">
+                We&apos;ve received your details and will be in touch soon.
+              </p>
+            </>
+          }
           aside={
             <div
               id="enquiry-form"

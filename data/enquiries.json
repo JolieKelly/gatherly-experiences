@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "id": "951071d1-00ea-4011-949b-3d64a020cae7",
+    "receivedAt": "2026-12-14T21:59:51.222Z",
+    "type": "enquiry",
+    "name": "j",
+    "email": "joliestormkelly@gmail.com",
+    "company": "j",
+    "teamSize": 5,
+    "preferredDate": "2026-12-16",
+    "experience": "not-sure",
+    "message": null,
+    "source": "/contact"
+  },
+  {
+    "id": "106c64c9-4861-443a-8c7f-af21e1da6f0d",
+    "receivedAt": "2026-12-14T22:03:32.087Z",
+    "type": "booking",
+    "product": "holiday-showdown",
+    "date": "2026-12-23",
+    "startTime": "09:00",
+    "timeZone": "America/Toronto",
+    "headcount": 4,
+    "flexible": false,
+    "name": "44",
+    "email": "joliestormkelly@gmail.com",
+    "company": "4",
+    "platform": null,
+    "notes": null,
+    "clientRequestId": "1ea6446c-59b0-4013-8596-165b4ef29b2f",
+    "source": "/contact",
+    "via": null,
+    "reference": "GX-106C64",
+    "show": {
+      "lengthMinutes": 60,
+      "startsAt": "2026-12-23T14:00:00.000Z",
+      "endsAt": "2026-12-23T15:00:00.000Z",
+      "dateLabel": "Wednesday, December 23, 2026",
+      "timeLabel": "9:00–10:00 am ET",
+      "timeZoneName": "Ontario and Quebec (Toronto, Ottawa, Montréal)",
+      "utcOffset": "UTC−5",
+      "clockRulesGapMinutes": 0
+    },
+    "quote": {
+      "kind": "standard",
+      "players": 4,
+      "perPerson": 25,
+      "currency": "CAD",
+      "subtotal": 100,
+      "total": 100,
+      "minimumCharge": null,
+      "minimumApplied": false,
+      "taxNote": "Plus applicable taxes",
+      "teams": {
+        "count": 2,
+        "min": 2,
+        "max": 2
+      },
+      "shows": 1
+    },
+    "checks": {
+      "noticeBusinessDays": 7,
+      "shortNotice": false,
+      "byRequest": "holiday-break",
+      "holiday": null,
+      "peakSeason": false,
+      "earlierRequest": null,
+      "flags": [
+        "Holiday break (by request): December 21 to January 4 isn't a standard date (D3). Decide whether you can host it before you reply.",
+        "Small group (4). It works from 4; best from 8."
+      ]
+    },
+    "deadlines": {
+      "replyBy": "2026-12-15",
+      "holdUntil": "2026-12-18",
+      "invoiceDue": "2026-12-18",
+      "headcountDue": "2026-12-16",
+      "techCheckFrom": "2026-12-16",
+      "techCheckTo": "2026-12-21"
+    },
+    "replyDraft": {
+      "subject": "Holiday Showdown for 4: your quote and date",
+      "body": "Hi 44,\n\nThanks for your request. Here's what a Holiday Showdown for 4 looks like.\n\n- When: Wednesday, December 23, 9:00–10:00 am ET. I'm holding this time for you until Friday, December 18, 2026.\n- What: a 60-minute live game show. Six rounds of holiday trivia, picture puzzles, music and a countdown finale, played in teams on your phones while I host on your video call. [F1: describes the new show; change it if December runs on the old app]\n- Players: about 4, so 2 teams of 2. The game makes the teams on the day.\n- Price: $25 CAD per person, so about $100 CAD for 4 players, plus applicable taxes [check the tax line: kit F7].\n- Paying: nothing now. Confirm your final headcount by Wednesday, December 16, 2026 (5 business days before). I invoice that number, due Friday, December 18, 2026 (3 business days before). Anyone extra on the day is added afterwards at $25 CAD each. [D2: check before sending: kit F8]\n- Works with: your own Zoom, Microsoft Teams or Google Meet call. Nothing to install.\n\nTo book, reply with:\n1. Your video platform\n2. Your headcount, if it's changed\n3. Who gets the invoice (name, email, and a PO number if you use them)\n\nI'll send a confirmation with your game link, a 5-minute event sheet and times for a quick tech check.\n\n[Your first name]\nGatherly Experiences · gatherlyexperiences.com"
+    }
+  },
+  {
+    "id": "3134be1a-57dc-4dcd-b194-f0863cac0fc0",
+    "receivedAt": "2026-12-14T22:16:07.438Z",
+    "type": "booking",
+    "product": "holiday-showdown",
+    "date": "2026-12-16",
+    "startTime": "09:30",
+    "timeZone": "America/Toronto",
+    "headcount": 4,
+    "flexible": false,
+    "name": "Jolie Storm Kelly",
+    "email": "joliestormkelly@gmail.com",
+    "company": "Blue door",
+    "platform": null,
+    "notes": null,
+    "clientRequestId": "d403dbe0-78f6-4d5d-9453-197ddde58391",
+    "source": "/contact",
+    "via": null,
+    "reference": "GX-3134BE",
+    "show": {
+      "lengthMinutes": 60,
+      "startsAt": "2026-12-16T14:30:00.000Z",
+      "endsAt": "2026-12-16T15:30:00.000Z",
+      "dateLabel": "Wednesday, December 16, 2026",
+      "timeLabel": "9:30–10:30 am ET",
+      "timeZoneName": "Ontario and Quebec (Toronto, Ottawa, Montréal)",
+      "utcOffset": "UTC−5",
+      "clockRulesGapMinutes": 0
+    },
+    "quote": {
+      "kind": "standard",
+      "players": 4,
+      "perPerson": 25,
+      "currency": "CAD",
+      "subtotal": 100,
+      "total": 100,
+      "minimumCharge": null,
+      "minimumApplied": false,
+      "taxNote": "Plus applicable taxes",
+      "teams": {
+        "count": 2,
+        "min": 2,
+        "max": 2
+      },
+      "shows": 1
+    },
+    "checks": {
+      "noticeBusinessDays": 2,
+      "shortNotice": true,
+      "byRequest": null,
+      "holiday": null,
+      "peakSeason": true,
+      "earlierRequest": null,
+      "flags": [
+        "Short notice: 2 business days away. Check you can fit a tech check in by Tue, Dec 15 before you say yes.",
+        "Small group (4). It works from 4; best from 8.",
+        "December peak: check your diary, then hold the slot in your calendar when you send the quote. Standard dates run to Fri, Dec 18; the book-by date for standard prep is Fri, Dec 11 (D3)."
+      ]
+    },
+    "deadlines": {
+      "replyBy": "2026-12-15",
+      "holdUntil": "2026-12-15",
+      "invoiceDue": null,
+      "headcountDue": null,
+      "techCheckFrom": null,
+      "techCheckTo": "2026-12-15"
+    },
+    "replyDraft": {
+      "subject": "Holiday Showdown for Blue door: your quote and date",
+      "body": "Hi Jolie,\n\nThanks for your request. Here's what a Holiday Showdown for Blue door looks like.\n\n- When: Wednesday, December 16, 9:30–10:30 am ET. I'm holding this time for you until Tuesday, December 15, 2026.\n- What: a 60-minute live game show. Six rounds of holiday trivia, picture puzzles, music and a countdown finale, played in teams on your phones while I host on your video call. [F1: describes the new show; change it if December runs on the old app]\n- Players: about 4, so 2 teams of 2. The game makes the teams on the day.\n- Price: $25 CAD per person, so about $100 CAD for 4 players, plus applicable taxes [check the tax line: kit F7].\n- Paying: nothing now. Confirm your final headcount by [date] (5 business days before). I invoice that number, due on receipt (3 business days before). Anyone extra on the day is added afterwards at $25 CAD each. [D2: check before sending: kit F8]\n- Works with: your own Zoom, Microsoft Teams or Google Meet call. Nothing to install.\n\nYour date is close, so we'd need to do the 15-minute tech check by Tuesday, December 15, 2026. [Only send this if you can fit it in.]\n\nTo book, reply with:\n1. Your video platform\n2. Your headcount, if it's changed\n3. Who gets the invoice (name, email, and a PO number if you use them)\n\nI'll send a confirmation with your game link, a 5-minute event sheet and times for a quick tech check.\n\n[Your first name]\nGatherly Experiences · gatherlyexperiences.com"
+    }
+  }
+]

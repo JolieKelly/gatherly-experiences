@@ -22,7 +22,7 @@ export function CtaBand({
   return (
     <section className="py-14 md:py-28">
       <div className="wrap">
-        <div className="bg-hero relative overflow-hidden rounded-[36px] px-7 py-12 text-white sm:px-12 sm:py-16 md:px-16 md:py-20">
+        <div className="bg-hero relative overflow-hidden rounded-[36px] px-7 py-[3.5rem] text-white sm:px-12 sm:py-[4.5rem] md:px-16 md:py-[5.5rem]">
           <Rings />
           <div className="relative z-10 grid gap-8 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div>

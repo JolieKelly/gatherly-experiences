@@ -41,12 +41,18 @@ function spokenStatus(s: DayStatus, today: string) {
 }
 
 /** What the area under the calendar says about a picked (or refused) day. */
-function DayNote({ status }: { status: DayStatus }) {
+function DayNote({ status, showLeadTimeNote }: { status: DayStatus; showLeadTimeNote: boolean }) {
   if (status.kind === "past") return <>That date has passed.</>;
   if (status.kind === "too-soon")
     return (
       <>
-        {formatDateLong(status.date)} is too soon for us to prepare. <Fact fact={booking.facts.leadTime} />
+        {formatDateLong(status.date)} is too soon for us to prepare.
+        {showLeadTimeNote && (
+          <>
+            {" "}
+            <Fact fact={booking.facts.leadTime} />
+          </>
+        )}
       </>
     );
   if (status.kind === "after-season") return <>That date is outside our booking window.</>;
@@ -97,6 +103,7 @@ export function DatePicker({
   labelledBy,
   describedBy,
   showSeasonNote = true,
+  showLeadTimeNote = true,
 }: {
   id: string;
   /** "" until the browser's clock is known (the server can't know "today"). */
@@ -109,6 +116,7 @@ export function DatePicker({
   labelledBy: string;
   describedBy?: string;
   showSeasonNote?: boolean;
+  showLeadTimeNote?: boolean;
 }) {
   const [focusDate, setFocusDate] = useState("");
   const [refused, setRefused] = useState<string>("");
@@ -159,6 +167,7 @@ export function DatePicker({
 
   const showsPeak = month === monthOf(booking.season.peakFrom) || month === monthOf(booking.season.peakTo);
   const noteStatus = refused ? dayStatus(refused, today) : value ? dayStatus(value, today) : null;
+  const describedByIds = [noteStatus || showLeadTimeNote ? noteId : "", describedBy].filter(Boolean).join(" ");
 
   const go = (target: string) => {
     const clamped = target < minDate ? minDate : target > maxDate ? maxDate : target;
@@ -258,7 +267,7 @@ export function DatePicker({
             ref={gridRef}
             role="grid"
             aria-labelledby={`${labelledBy} ${monthId}`}
-            aria-describedby={[noteId, describedBy].filter(Boolean).join(" ")}
+            aria-describedby={describedByIds || undefined}
             onKeyDown={onKeyDown}
             className="w-full table-fixed border-separate border-spacing-y-1"
           >
@@ -340,9 +349,11 @@ export function DatePicker({
         </ul>
       </div>
 
-      <p id={noteId} aria-live="polite" className="mt-3 min-h-[24px] text-[15px] leading-relaxed text-muted">
-        {noteStatus ? <DayNote status={noteStatus} /> : <Fact fact={booking.facts.leadTime} />}
-      </p>
+      {(noteStatus || showLeadTimeNote) && (
+        <p id={noteId} aria-live="polite" className="mt-3 min-h-[24px] text-[15px] leading-relaxed text-muted">
+          {noteStatus ? <DayNote status={noteStatus} showLeadTimeNote={showLeadTimeNote} /> : <Fact fact={booking.facts.leadTime} />}
+        </p>
+      )}
     </div>
   );
 }

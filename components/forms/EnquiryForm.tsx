@@ -6,6 +6,7 @@ import { holidayShowdown } from "@/content/holiday-showdown";
 import { site } from "@/content/site";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/brand";
+import { ConfettiBurst } from "@/components/ui/ConfettiBurst";
 import { Todo } from "@/components/ui/Todo";
 import {
   FIELD_ORDER,
@@ -110,12 +111,21 @@ export function EnquiryForm({
   const successRef = useRef<HTMLHeadingElement>(null);
   const submitting = status.state === "submitting";
 
-  // Move focus to the confirmation so screen readers announce it.
+  // On desktop, keep the hero and confirmation visible together after submission.
   useEffect(() => {
     if (status.state !== "success") return;
-    successRef.current?.focus();
-    successRef.current?.scrollIntoView({ block: "nearest" });
-  }, [status.state]);
+    const heading = successRef.current;
+    if (!heading) return;
+
+    if (source === "/contact" && window.matchMedia("(min-width: 1024px)").matches) {
+      heading.focus({ preventScroll: true });
+      heading.closest("section")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
+
+    heading.focus();
+    heading.scrollIntoView({ block: "nearest" });
+  }, [status.state, source]);
 
   const errorFor = (field: FieldName, next: SubmissionValues) => {
     const result = validateSubmission(next, { earliestDate: localToday() });
@@ -465,7 +475,8 @@ function Success({
       ];
 
   return (
-    <div>
+    <div data-contact-success>
+      <ConfettiBurst />
       <div className="grid size-16 place-items-center rounded-full bg-red text-white shadow-[8px_9px_0_var(--color-peach)]">
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
           <path d="m5 12.5 4.5 4.5L19 7.5" />

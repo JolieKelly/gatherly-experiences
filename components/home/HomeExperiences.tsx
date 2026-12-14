@@ -47,7 +47,7 @@ const ways: Way[] = [
 function WayPanel({ way }: { way: Way }) {
   const content = (
     <>
-      <div className="relative w-24 shrink-0 self-stretch overflow-hidden rounded-[20px] sm:w-36">
+      <div className="relative aspect-[3/2] w-32 shrink-0 overflow-hidden rounded-[20px] sm:w-40">
         <Image
           src={way.image.src}
           alt={way.image.alt}
@@ -122,7 +122,7 @@ export function HomeExperiences() {
                 Choose your <em>kind of together.</em>
               </span>
             }
-            lede="Book a hosted game show today, with more categories on the way. Self-hosted games are coming soon."
+            lede="Book a hosted game show today, with more categories on the way."
           />
           <Link
             href="/experiences"
@@ -144,7 +144,7 @@ export function HomeExperiences() {
       </div>
 
       {/* Phones: a swipeable row (keeps the page short). Tablet and up: a grid. */}
-      <ul className="-mx-[max(20px,5vw)] mt-12 flex snap-x snap-mandatory scroll-px-[max(20px,5vw)] gap-4 overflow-x-auto px-[max(20px,5vw)] pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+      <ul className="-mx-[max(20px,5vw)] mt-16 flex snap-x snap-mandatory scroll-px-[max(20px,5vw)] gap-4 overflow-x-auto px-[max(20px,5vw)] pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-20 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
         {ordered.map((category, i) => (
           <li key={category.slug} className="w-[82%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none">
             <Reveal delay={(i % 4) * 80} className="h-full">

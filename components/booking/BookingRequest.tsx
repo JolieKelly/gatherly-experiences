@@ -69,7 +69,7 @@ const emptyValues = (source: string, headcount: string): BookingValues => ({
  * Holiday Showdown's instant quote and booking request, in one card:
  *   1 When (calendar, start time, time zone) → 2 How many → the price, live
  *   → 3 Send your request (name, work email, company, optional extras)
- *   → the confirmation, with what happens next.
+ *   → the confirmation.
  * Saved through POST /api/enquiries (type "booking"). If saving fails, the
  * person can retry safely (same request id), email it or copy it.
  *
@@ -282,7 +282,6 @@ export function BookingRequest({
             duplicate: Boolean(json.duplicate),
             earlierReference: json.earlierReference,
             sentOn: todayIn(payload.timeZone, now),
-            sentAtMs: now,
           },
         });
         return;
@@ -320,21 +319,6 @@ export function BookingRequest({
     }
   };
 
-  const reset = () => {
-    setRequestId("");
-    setValues(emptyValues(source, ""));
-    setMonth("");
-    setErrors({});
-    setTouched({});
-    setShowSummary(false);
-    setCopied({ state: "idle" });
-    setZoneOpen(false);
-    setOtherPicked(false);
-    setOtherText("");
-    setStatus({ state: "idle" });
-    window.requestAnimationFrame(() => titleRef.current?.focus());
-  };
-
   const onCopyDetails = async () => {
     const text = requestSummaryLines(withZone(values)).join("\n");
     setCopied((await copyText(text)) ? { state: "copied" } : { state: "manual", text });
@@ -349,8 +333,8 @@ export function BookingRequest({
 
   if (status.state === "success") {
     return (
-      <div data-booking-card data-booking-success>
-        <BookingSuccess sent={status.sent} focusRef={successRef} onReset={reset} level={level} />
+      <div data-booking-card data-contact-success>
+        <BookingSuccess sent={status.sent} focusRef={successRef} level={level} />
       </div>
     );
   }
@@ -420,6 +404,7 @@ export function BookingRequest({
               labelledBy={id("when")}
               describedBy={errors.date ? id("date-error") : undefined}
               showSeasonNote={source !== "/contact"}
+              showLeadTimeNote={source !== "/contact"}
             />
             {errors.date && <ErrorText id={id("date-error")}>{errors.date}</ErrorText>}
           </div>
@@ -729,9 +714,11 @@ export function BookingRequest({
 
           <p className="mt-4 text-center text-[15px] leading-relaxed text-ink">
             <Fact fact={booking.facts.nothingToPay} />{" "}
-            <span className="text-muted">
-              <Fact fact={hs.facts.booking} />
-            </span>
+            {source !== "/contact" && (
+              <span className="text-muted">
+                <Fact fact={hs.facts.booking} />
+              </span>
+            )}
           </p>
           <p className="mt-2 flex items-center justify-center gap-2 text-center text-[14px] leading-relaxed text-muted">
             <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 shrink-0 text-red/80" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">

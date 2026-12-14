@@ -51,8 +51,8 @@ function ModeSwitch({ mode, onChange }: { mode: "booking" | "enquiry"; onChange:
     { value: "enquiry", label: "Something else", sub: "Questions and ideas" },
   ] as const;
   return (
-    // Hidden once a booking request is sent: the confirmation stands alone.
-    <fieldset className="mb-8 group-has-[[data-booking-success]]:hidden">
+    // Hidden once a request is sent: the confirmation stands alone.
+    <fieldset className="mb-8 group-has-[[data-contact-success]]:hidden">
       <legend className="sr-only">What are you planning?</legend>
       <div className="grid grid-cols-2 gap-1 rounded-[22px] bg-cream p-1.5 ring-1 ring-line">
         {options.map((o) => (

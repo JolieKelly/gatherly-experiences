@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionIntro } from "@/components/ui/brand";
-import { BOOK_SHOWDOWN_HREF, ShowdownCard } from "@/components/ui/cards";
+import { Chip, SectionIntro } from "@/components/ui/brand";
+import { BOOK_SHOWDOWN_HREF, DEMO_HREF } from "@/components/ui/cards";
 import { CategoryVisual } from "@/components/ui/CategoryVisual";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Rings } from "@/components/ui/Rings";
 import { Section } from "@/components/ui/Section";
+import { Fact } from "@/components/ui/Todo";
 import { CategoryLink } from "@/components/experiences/CategoryLink";
 import { ConceptCard } from "@/components/experiences/ConceptCard";
 import { OccasionGuideLinks } from "@/components/occasions/OccasionCards";
@@ -75,17 +77,16 @@ async function CategoryContent({ params }: Pick<PageProps<"/experiences/[slug]">
                   <em>All the cheer.</em>
                 </>
               }
-              lede="Our hosted holiday game show runs in our own game app, with a host who keeps the whole team playing together."
               className="mb-12 md:mb-14"
             />
           </Reveal>
           <Reveal>
-            <ShowdownCard />
+            <HolidayShowdownCard />
           </Reveal>
         </Section>
       )}
 
-      <Ideas category={category} hasShowdown={hasShowdown} />
+      {!hasShowdown && <Ideas category={category} />}
 
       <Section tone="cream">
         <Reveal>
@@ -158,15 +159,17 @@ function Hero({ category, hasShowdown }: { category: Category; hasShowdown: bool
   return (
     <PageHero
       eyebrow={
-        <>
-          <Link href="/experiences" className="underline-offset-4 hover:text-white hover:underline">
-            Experiences
-          </Link>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          Category {category.number}
-        </>
+        category.slug === "holiday-celebrations" ? undefined : (
+          <>
+            <Link href="/experiences" className="underline-offset-4 hover:text-white hover:underline">
+              Experiences
+            </Link>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            Category {category.number}
+          </>
+        )
       }
       title={category.title}
       lede={
@@ -177,14 +180,9 @@ function Hero({ category, hasShowdown }: { category: Category; hasShowdown: bool
       }
       actions={
         hasShowdown ? (
-          <>
-            <ButtonLink href={BOOK_SHOWDOWN_HREF} variant="light" size="lg">
-              Book {hs.name}
-            </ButtonLink>
-            <ButtonLink href="#ideas" variant="outline-light" size="lg">
-              More holiday ideas
-            </ButtonLink>
-          </>
+          <ButtonLink href={BOOK_SHOWDOWN_HREF} variant="light" size="lg">
+            Book {hs.name}
+          </ButtonLink>
         ) : (
           <>
             <ButtonLink href={interestHref(category.slug)} variant="light" size="lg">
@@ -229,38 +227,26 @@ function Hero({ category, hasShowdown }: { category: Category; hasShowdown: bool
 
 /* ------------------------------------------------------------------ */
 
-function Ideas({ category, hasShowdown }: { category: Category; hasShowdown: boolean }) {
+function Ideas({ category }: { category: Category }) {
   return (
-    <Section tone={hasShowdown ? "white" : "ivory"} id="ideas">
+    <Section tone="ivory" id="ideas">
       <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
         <Reveal>
           <div className="lg:sticky lg:top-32">
             <SectionIntro
               eyebrow="In development"
               title={
-                hasShowdown ? (
-                  <>
-                    More holiday ideas
-                    <br />
-                    <em>on the way.</em>
-                  </>
-                ) : (
-                  <>
-                    Ideas we&apos;re
-                    <br />
-                    <em>working on.</em>
-                  </>
-                )
+                <>
+                  Ideas we&apos;re
+                  <br />
+                  <em>working on.</em>
+                </>
               }
-              lede={
-                hasShowdown
-                  ? `${hs.name} already brings a few of these together. Want one on its own, or something for Halloween, Valentine's Day or Easter? Register interest and we'll let you know what's possible.`
-                  : "None of these are bookable yet. Tell us which ones your team would love and we'll let you know when they're ready."
-              }
+              lede="None of these are bookable yet. Tell us which ones your team would love and we'll let you know when they're ready."
             />
             <ButtonLink
               href={interestHref(category.slug)}
-              variant={hasShowdown ? "outline" : "coral"}
+              variant="coral"
               size="lg"
               className="mt-9"
             >
@@ -281,6 +267,93 @@ function Ideas({ category, hasShowdown }: { category: Category; hasShowdown: boo
         </ol>
       </div>
     </Section>
+  );
+}
+
+function HolidayShowdownCard() {
+  return (
+    <article className="overflow-hidden rounded-[36px] bg-white ring-1 ring-line/70 shadow-[0_40px_90px_-50px_rgba(241,61,85,.45)] lg:grid lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative flex items-center justify-center bg-cream px-5 py-10 sm:px-8 lg:px-10">
+        <div className="relative w-full max-w-[620px] pb-12 pr-8 sm:pb-14 sm:pr-10">
+          <div className="overflow-hidden rounded-[22px] border-[7px] border-ink bg-ink shadow-[0_30px_70px_-38px_rgba(39,36,33,.6)]">
+            <Image
+              src="/images/photos/holiday-showdown-game-screen.png"
+              alt="Holiday Showdown's festive Guess That Tune game screen"
+              width={1379}
+              height={768}
+              sizes="(min-width: 1024px) 48vw, 92vw"
+              className="block h-auto w-full"
+            />
+          </div>
+          <div className="absolute bottom-0 right-0 w-[29%] min-w-[104px] max-w-[180px] overflow-hidden rounded-[30px] border-[5px] border-ink bg-ink p-1 shadow-[0_20px_40px_-16px_rgba(39,36,33,.55)]">
+            <Image
+              src="/images/photos/holiday-showdown-phone-screen.jpeg"
+              alt="A player’s phone showing a correct answer in Holiday Showdown"
+              width={768}
+              height={1363}
+              sizes="(min-width: 1024px) 180px, 29vw"
+              className="block h-auto w-full rounded-[24px]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col p-8 sm:p-10 lg:p-12">
+        <div className="flex flex-wrap items-center gap-3">
+          <Chip tone="live">Live</Chip>
+          <span className="text-sm font-semibold text-ink">
+            <Fact fact={hs.bookingWindow} />
+          </span>
+        </div>
+        <h3 className="mt-6 font-display text-[clamp(38px,4.2vw,56px)] font-bold leading-[0.98] tracking-[-0.04em] text-ink">
+          {hs.name}
+        </h3>
+        <div className="mt-5 space-y-4 text-[16px] leading-relaxed text-muted sm:text-[17px]">
+          <p>
+            Get ready for the ultimate holiday game showdown! Compete through <strong>6 exciting rounds</strong> featuring
+            trivia, music, festive challenges, and more. From Holiday Brain Freeze to Decode the Decor, Guess That Tune,
+            Picture Perfect, Festive Feud, and the Final Countdown (featuring 3 final challenges), there&apos;s something for
+            everyone!
+          </p>
+          <p>
+            Keep the competition alive with live leaderboards throughout the event, and find out who takes home the win
+            when the final winners are announced!
+          </p>
+          <p>
+            <strong>No downloads needed!</strong> Simply scan the QR code and submit your answers right from your phone.
+            Let the games begin!
+          </p>
+        </div>
+
+        <dl className="mt-8 grid gap-5 border-t border-line pt-7 sm:grid-cols-3">
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Price</dt>
+            <dd className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink">
+              ${hs.price.amount} <span className="whitespace-nowrap text-sm font-semibold text-muted">CAD / person</span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Format</dt>
+            <dd className="mt-1.5 text-[16px] font-semibold text-ink">{hs.rounds.length} rounds</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Length</dt>
+            <dd className="mt-1.5 text-[16px] font-semibold text-ink">
+              <Fact fact={hs.facts.duration} />
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={BOOK_SHOWDOWN_HREF} variant="coral" size="lg">
+            Book {hs.name}
+          </ButtonLink>
+          <ButtonLink href={DEMO_HREF} variant="outline" size="lg">
+            Watch a demo
+          </ButtonLink>
+        </div>
+      </div>
+    </article>
   );
 }
 

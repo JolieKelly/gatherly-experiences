@@ -7,12 +7,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Fact, Todo } from "@/components/ui/Todo";
+import { DEMO_HREF } from "@/components/ui/cards";
 import { FactsStrip } from "@/components/showdown/FactsStrip";
 import { SnowDots } from "@/components/showdown/Festive";
 import { ShowScene, type SceneId } from "@/components/showdown/ShowViews";
 import { BookingRequest } from "@/components/booking/BookingRequest";
 import { OccasionGuideLinks } from "@/components/occasions/OccasionCards";
-import { SampleRound } from "@/components/showdown/sample-round/SampleRound";
 import { faqById, showdownClaims } from "@/content/faq";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 import { site } from "@/content/site";
@@ -23,7 +23,7 @@ const BOOK_HERE = "#book";
 /*
  * One story, top to bottom (review fixes, 2026-11-21):
  *   hero (the new show: stage + phone) → facts strip (length, size, call: said once)
- *   → the sample round → what your team sees (the same look, five moments, six rounds)
+ *   → what your team sees (the same look, five moments, six rounds)
  *   → the questions buyers still have → what's included and the instant quote (#book).
  * The quote is the closing call to action, so this page has no separate
  * CtaBand (it would repeat the quote's own lede right under it).
@@ -51,7 +51,7 @@ export default function HolidayShowdownPage() {
   return (
     <>
       <Hero />
-      <SampleRoundSection />
+      <FactsStripSection />
       <WhatYourTeamSees />
       <Questions />
       <Pricing />
@@ -98,8 +98,8 @@ function Hero() {
           <ButtonLink href={BOOK_HERE} variant="light" size="lg">
             Book {hs.name}
           </ButtonLink>
-          <ButtonLink href="#sample-round" variant="outline-light" size="lg">
-            Play a sample round
+          <ButtonLink href={DEMO_HREF} variant="outline-light" size="lg">
+            Watch a demo
           </ButtonLink>
         </>
       }
@@ -114,28 +114,10 @@ function Hero() {
 
 /* ------------------------------------------------------------------ */
 
-function SampleRoundSection() {
+function FactsStripSection() {
   return (
-    // Pulled up under the hero's rounded corners so the glow fills them; the
-    // facts strip then overlaps the hero's bottom edge.
     <Section tone="glow" className="-mt-9 flow-root pt-0! pb-16! md:pb-24!">
       <FactsStrip className="relative z-10 -mt-8 lg:-mt-10" omit={["price"]} />
-
-      {/* The anchor sits on the intro; on a phone the intro is short, so "Start the show" is in view on arrival. */}
-      <div id="sample-round" className="mt-12 scroll-mt-20 md:mt-24">
-        <SplitIntro
-          eyebrow="Try before you book"
-          title={
-            <>
-              Play a sample round. <em>Right here.</em>
-            </>
-          }
-          lede="Real questions from the show, with the countdown and the big reveal. About two minutes."
-        />
-        <div className="mt-6 md:mt-12">
-          <SampleRound />
-        </div>
-      </div>
     </Section>
   );
 }

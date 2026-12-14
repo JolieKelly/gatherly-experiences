@@ -132,7 +132,7 @@ export type Occasion = {
 const f = hs.facts;
 const b = booking.facts;
 
-const SAMPLE_ROUND = `/${hs.slug}#sample-round`;
+const SHOWDOWN_DEMO = `/${hs.slug}-demo`;
 const SHOWDOWN_QUOTE = `/${hs.slug}#book`;
 
 /** New claims used by more than one page. Each is listed in README.md "Still to confirm". */
@@ -253,7 +253,7 @@ export const occasions: Occasion[] = [
         confirmed(", and you get to enjoy the party too."),
       ],
       primary: { label: "Get your instant quote", href: "#book" },
-      secondary: { label: "Play a 2-minute sample round", href: SAMPLE_ROUND },
+      secondary: { label: "Watch a demo", href: SHOWDOWN_DEMO },
       note: hs.bookingWindow,
       visual: { kind: "showdown", scene: "answer" },
     },
@@ -345,7 +345,7 @@ export const occasions: Occasion[] = [
       title: ["Your team's holiday party,", "sorted."],
       lede: confirmed("Your price and your date are one short request away."),
       primary: { label: "Get your instant quote", href: "#book" },
-      secondary: { label: "Play a sample round", href: SAMPLE_ROUND },
+      secondary: { label: "Watch a demo", href: SHOWDOWN_DEMO },
     },
   },
 
@@ -370,7 +370,7 @@ export const occasions: Occasion[] = [
         confirmed("."),
       ],
       primary: { label: "Get your instant quote", href: "#book" },
-      secondary: { label: "Play a 2-minute sample round", href: SAMPLE_ROUND },
+      secondary: { label: "Watch a demo", href: SHOWDOWN_DEMO },
       note: hs.bookingWindow,
       visual: { kind: "showdown", scene: "champions" },
     },
@@ -460,7 +460,7 @@ export const occasions: Occasion[] = [
       title: ["Celebrate the year,", "together."],
       lede: confirmed("Your price and your date are one short request away."),
       primary: { label: "Get your instant quote", href: "#book" },
-      secondary: { label: "Play a sample round", href: SAMPLE_ROUND },
+      secondary: { label: "Watch a demo", href: SHOWDOWN_DEMO },
     },
   },
 

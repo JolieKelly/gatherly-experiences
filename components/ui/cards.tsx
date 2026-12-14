@@ -10,8 +10,8 @@ import { StatusChip } from "./StatusChip";
 import { Fact } from "./Todo";
 
 export const BOOK_SHOWDOWN_HREF = `/contact?experience=${hs.slug}`;
-/** The playable sample round on the Holiday Showdown page. */
-export const SAMPLE_ROUND_HREF = `/${hs.slug}#sample-round`;
+/** The Holiday Showdown demo video page. */
+export const DEMO_HREF = `/${hs.slug}-demo`;
 
 /** A category as a white card; only available categories are links. */
 export function CategoryCard({ category, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" }: { category: Category; sizes?: string }) {
@@ -104,8 +104,8 @@ export function ShowdownCard({ layout = "feature" }: { layout?: "feature" | "com
           <ButtonLink href={BOOK_SHOWDOWN_HREF} variant="coral" size="lg">
             Book {hs.name}
           </ButtonLink>
-          <ButtonLink href={SAMPLE_ROUND_HREF} variant="outline" size="lg">
-            Play a sample round
+          <ButtonLink href={DEMO_HREF} variant="outline" size="lg">
+            Watch a demo
           </ButtonLink>
         </div>
       </div>
