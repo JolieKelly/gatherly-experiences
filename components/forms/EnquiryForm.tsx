@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/brand";
 import { ConfettiBurst } from "@/components/ui/ConfettiBurst";
 import { Todo } from "@/components/ui/Todo";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import {
   FIELD_ORDER,
   LIMITS,
@@ -537,7 +538,7 @@ function Success({
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         {isShowdown || waitlist || category ? (
-          <ButtonLink href="/holiday-showdown" variant="coral">
+          <ButtonLink href={SHOWDOWN_HREF} variant="coral">
             {isShowdown ? `See how ${holidayShowdown.name} works` : `See ${holidayShowdown.name}`}
           </ButtonLink>
         ) : (

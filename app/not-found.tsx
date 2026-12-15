@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
 import { PageHero } from "@/components/ui/PageHero";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 const links = [
   { href: "/", label: "Home", body: "Start again from the beginning." },
-  { href: `/${hs.slug}`, label: hs.name, body: `Our hosted holiday game show, ${hs.price.display}.` },
+  { href: SHOWDOWN_HREF, label: hs.name, body: `Our hosted holiday game show, ${hs.price.display}.` },
   { href: "/contact", label: "Contact", body: "Tell us what you're planning." },
 ];
 

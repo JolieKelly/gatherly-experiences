@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Steps, type Step } from "@/components/ui/Steps";
 import { Fact, Todo } from "@/components/ui/Todo";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import { ShowScene, type SceneId } from "@/components/showdown/ShowViews";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 import { numberWord } from "./format";
@@ -105,10 +106,10 @@ export function HomeHowItWorks() {
           ))}
         </ul>
         <Link
-          href={`/${hs.slug}`}
+          href={SHOWDOWN_HREF}
           className="group inline-flex shrink-0 items-center gap-2 text-[16px] font-bold text-red transition-colors hover:text-ink"
         >
-          See every round and play a sample
+          See {hs.name}
           <Arrow className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </Reveal>

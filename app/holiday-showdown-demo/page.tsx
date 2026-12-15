@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { BOOK_SHOWDOWN_HREF } from "@/components/ui/cards";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -60,7 +61,7 @@ export default function HolidayShowdownDemoPage() {
         }
         lede={`Get a quote for ${hs.name} and choose a date for your team.`}
         primary={{ href: BOOK_SHOWDOWN_HREF, label: `Book ${hs.name}` }}
-        secondary={{ href: `/${hs.slug}`, label: "Explore Holiday Showdown" }}
+        secondary={{ href: SHOWDOWN_HREF, label: "Explore Holiday Showdown" }}
       />
     </>
   );

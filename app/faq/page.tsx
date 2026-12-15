@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import { faqPage, type FaqPageTopic } from "@/content/faq";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 import { pageMetadata } from "@/lib/metadata";
@@ -92,7 +93,7 @@ export default function FaqPage() {
         }
         lede="Tell us about your team and what you're planning, and we'll answer whatever's on your mind."
         primary={{ href: "/contact?type=enquiry", label: "Ask a question" }}
-        secondary={{ href: `/${hs.slug}`, label: `See ${hs.name}` }}
+        secondary={{ href: SHOWDOWN_HREF, label: `See ${hs.name}` }}
       />
     </>
   );

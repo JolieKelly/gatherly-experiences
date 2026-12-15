@@ -10,7 +10,7 @@ export const site = {
   seasonalBanner: {
     active: true,
     label: "Now booking December team parties",
-    href: "/holiday-showdown",
+    href: "/experiences/holiday-celebrations",
   },
 } as const;
 

@@ -140,7 +140,7 @@ export const faq: FaqItem[] = [
     question: "How do we book?",
     answer: [
       confirmed(
-        "Pick a date and your headcount on the Holiday Showdown page (or our contact page) to see your price straight away, then send one short booking request. For anything else, use our enquiry form.",
+        "Visit the Holiday Celebrations page and choose Book Holiday Showdown for an instant quote, or open our contact page directly. For anything else, use our enquiry form.",
       ),
       f.booking,
     ],
@@ -158,7 +158,7 @@ export const faq: FaqItem[] = [
     question: "Can we try it before we book?",
     answer: [
       confirmed(
-        "Yes. Play the sample round on the Holiday Showdown page: real questions from the show, right in your browser, in about two minutes.",
+        "Yes. Watch the demo on the Holiday Showdown demo page to see the game in action before booking.",
       ),
     ],
   },

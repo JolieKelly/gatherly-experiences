@@ -10,7 +10,7 @@ import type { SceneId } from "@/components/showdown/ShowViews";
  * buyer actually searches for, each pointing at what Gatherly can deliver.
  *
  *  - "bookable" pages sell Holiday Showdown now: the instant quote is on the
- *    page (#book) and the sample round is one click away.
+ *    page (#book) and the demo is one click away.
  *  - "interest" pages are honest about the two new games: in development, no
  *    price, no booking. Their one action is the existing enquiry form with
  *    "Register interest" preselected (#register).
@@ -133,7 +133,7 @@ const f = hs.facts;
 const b = booking.facts;
 
 const SHOWDOWN_DEMO = `/${hs.slug}-demo`;
-const SHOWDOWN_QUOTE = `/${hs.slug}#book`;
+const SHOWDOWN_QUOTE = `/contact?experience=${hs.slug}`;
 
 /** New claims used by more than one page. Each is listed in README.md "Still to confirm". */
 const claims = {
@@ -577,7 +577,7 @@ export const occasions: Occasion[] = [
       ],
       meanwhile: {
         title: `Need something for December? ${hs.name} is bookable now.`,
-        body: confirmed(`Our live-hosted holiday game show, at ${hs.price.display}. Play a two-minute sample round first if you like.`),
+        body: confirmed(`Our live-hosted holiday game show, at ${hs.price.display}. Watch the demo first if you like.`),
         cta: { label: "Plan a virtual holiday party", href: "/virtual-holiday-party" },
       },
     },

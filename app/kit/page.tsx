@@ -11,6 +11,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ScreenFrame } from "@/components/ui/ScreenFrame";
 import { Section } from "@/components/ui/Section";
 import { Steps } from "@/components/ui/Steps";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 
 /** V3 design-system reference page (not linked, not indexed). */
 export const metadata: Metadata = {
@@ -91,7 +92,7 @@ export default function KitPage() {
         }
         lede="The closing call to action on every page."
         primary={{ href: "/contact", label: "Plan your team's event" }}
-        secondary={{ href: "/holiday-showdown", label: "See Holiday Showdown" }}
+        secondary={{ href: SHOWDOWN_HREF, label: "See Holiday Showdown" }}
       />
     </>
   );

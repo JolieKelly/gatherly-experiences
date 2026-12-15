@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { MissionGlobe } from "@/components/about/MissionGlobe";
 import { StandForIllustration } from "@/components/about/StandForIllustration";
+import { SHOWDOWN_HREF } from "@/components/experiences/links";
 import { aboutMission, aboutPageDescription, standForValues, whatGatherlyStandsFor } from "@/content/about";
 import { holidayShowdown as hs } from "@/content/holiday-showdown";
 import { pageMetadata } from "@/lib/metadata";
@@ -129,7 +130,7 @@ export default function AboutPage() {
         }
         lede="Tell us about your team and the date you have in mind. We'll take it from there."
         primary={{ href: "/contact", label: "Plan your event" }}
-        secondary={{ href: `/${hs.slug}`, label: `See ${hs.name}` }}
+        secondary={{ href: SHOWDOWN_HREF, label: `See ${hs.name}` }}
       />
     </>
   );
